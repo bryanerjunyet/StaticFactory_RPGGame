@@ -6,3 +6,5 @@ package game;
  */
 public enum Ability {
 }
+
+// test initial commit
