@@ -1,4 +1,4 @@
-package game;
+package game.ability;
 
 /**
  * Use this enum to represent abilities.
@@ -6,7 +6,3 @@ package game;
  */
 public enum Ability {
 }
-
-// test initial commit
-// test second commit
-// test third commit

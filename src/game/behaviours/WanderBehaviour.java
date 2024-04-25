@@ -1,4 +1,4 @@
-package game;
+package game.behaviours;
 
 import java.util.ArrayList;
 import java.util.Random;
@@ -11,10 +11,12 @@ import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.actors.Behaviour;
 
 /**
+ /**
+ * Class representing the WanderBehaviour by an Actor or NPC
  * Created by:
  * @author Riordan D. Alfredo
  * Modified by:
- *
+ * @author Er Jun Yet
  */
 public class WanderBehaviour implements Behaviour {
 

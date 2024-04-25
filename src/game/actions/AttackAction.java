@@ -1,4 +1,4 @@
-package game;
+package game.actions;
 
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
@@ -7,6 +7,11 @@ import edu.monash.fit2099.engine.weapons.Weapon;
 
 import java.util.Random;
 
+/**
+ * Class representing the AttackAction by an Actor
+ * Edited by:
+ * @author Er Jun Yet
+ */
 public class AttackAction extends Action {
 
     /**
@@ -52,6 +57,12 @@ public class AttackAction extends Action {
         this.direction = direction;
     }
 
+    /**
+     * Perform the AttackAction.
+     * @param actor The actor performing the attack.
+     * @param map The map the actor is on.
+     * @return a description of the attack is done or missed.
+     */
     @Override
     public String execute(Actor actor, GameMap map) {
         if (weapon == null) {
@@ -72,6 +83,11 @@ public class AttackAction extends Action {
         return result;
     }
 
+    /**
+     * Describe the AttackAction that has performed.
+     * @param actor The actor performing the attack.
+     * @return the description of the attack is done to be displayed on the menu.
+     */
     @Override
     public String menuDescription(Actor actor) {
         return actor + " attacks " + target + " at " + direction + " with " + (weapon != null ? weapon : "Intrinsic Weapon");

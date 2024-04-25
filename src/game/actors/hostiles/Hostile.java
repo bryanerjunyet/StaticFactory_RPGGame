@@ -1,4 +1,4 @@
-package game;
+package game.actors.hostiles;
 
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actions.ActionList;
@@ -7,24 +7,39 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.Behaviour;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.GameMap;
+import game.status.Status;
+import game.actions.AttackAction;
+import game.behaviours.AttackBehaviour;
+import game.behaviours.WanderBehaviour;
 
 import java.util.HashMap;
 import java.util.Map;
 
-public class HuntsmanSpider extends Actor {
+/**
+ * Class representing a general Hostile character.
+ * Edited by:
+ * @author Er Jun Yet
+ */
+public abstract class Hostile extends Actor{
     private Map<Integer, Behaviour> behaviours = new HashMap<>();
 
-    public HuntsmanSpider() {
-        super("Huntsman Spider", '8', 1);
+    /**
+     * The constructor of the Hostile class.
+     *
+     */
+    public Hostile(String newHostile, char newHostileDisplay, int newHitPoints) {
+        super(newHostile, newHostileDisplay, newHitPoints);
+        this.behaviours.put(0, new AttackBehaviour());
         this.behaviours.put(999, new WanderBehaviour());
+        this.addCapability(Status.HOSTILE_TO_PLAYER);
     }
 
     /**
-     * At each turn, select a valid action to perform.
+     * At each turn, Hostile character selects a valid action to perform.
      *
-     * @param actions    collection of possible Actions for this Actor
-     * @param lastAction The Action this Actor took last turn. Can do interesting things in conjunction with Action.getNextAction()
-     * @param map        the map containing the Actor
+     * @param actions    collection of possible Actions for this Hostile
+     * @param lastAction The Action this Hostile took last turn. Can do interesting things in conjunction with Action.getNextAction()
+     * @param map        the map containing the Hostile
      * @param display    the I/O object to which messages may be written
      * @return the valid action that can be performed in that iteration or null if no valid action is found
      */
@@ -39,12 +54,12 @@ public class HuntsmanSpider extends Actor {
     }
 
     /**
-     * The huntsman spider can be attacked by any actor that has the HOSTILE_TO_ENEMY capability
+     * The Hostile can be attacked by any actor that has the HOSTILE_TO_ENEMY capability
      *
      * @param otherActor the Actor that might be performing attack
      * @param direction  String representing the direction of the other Actor
      * @param map        current GameMap
-     * @return
+     * @return action of attack that can be done.
      */
     @Override
     public ActionList allowableActions(Actor otherActor, String direction, GameMap map) {
@@ -54,5 +69,4 @@ public class HuntsmanSpider extends Actor {
         }
         return actions;
     }
-
 }
