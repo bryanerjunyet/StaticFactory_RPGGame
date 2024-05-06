@@ -2,8 +2,9 @@ package game.actions;
 
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
-import game.items.fruits.Fruit;
+import game.items.scraps.Consumable;
 
 /**
  * Class representing the HealAction to an Actor
@@ -11,18 +12,19 @@ import game.items.fruits.Fruit;
  * @author Er Jun Yet
  */
 public class HealAction extends Action {
-    private Fruit fruit;
+    private Consumable consumable;
     private int hitPoints;
 
     /**
      * Constructor.
      *
-     * @param fruit The fruit that puts on the healing power.
+     * @param consumable The fruit that puts on the healing power.
      */
-    public HealAction(Fruit fruit) {
-        this.fruit = fruit;
-        this.hitPoints = fruit.getHitPoints();
+    public HealAction(Consumable consumable) {
+        this.consumable= consumable;
+        this.hitPoints = consumable.getHitPoints();
     }
+
 
     /**
      * Perform the HealAction.
@@ -34,9 +36,11 @@ public class HealAction extends Action {
     @Override
     public String execute(Actor actor, GameMap map) {
         actor.heal(hitPoints);
-        actor.removeItemFromInventory(fruit);
-        return actor + " consumed " + fruit.getFruit() + " to heal " + hitPoints + " points.";
+        actor.removeItemFromInventory((Item) consumable);
+        return actor + " consumed " + consumable + " to heal " + hitPoints + " points.";
     }
+
+
 
     /**
      * Describe the HealAction that has performed.
@@ -45,6 +49,6 @@ public class HealAction extends Action {
      */
     @Override
     public String menuDescription(Actor actor) {
-        return actor + " consumes " + fruit.getFruit() + " to heal " + hitPoints + " points.";
+        return actor + " consumes " + consumable;
     }
 }
