@@ -1,0 +1,47 @@
+package game.actions;
+
+import edu.monash.fit2099.engine.actions.Action;
+import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.items.Item;
+import edu.monash.fit2099.engine.positions.GameMap;
+import game.items.scraps.Consumable;
+
+public class HurtAction extends Action {
+    private Consumable consumable;
+    private int hitPoints;
+
+    /**
+     * Constructor.
+     *
+     * @param consumable The fruit that puts on the healing power.
+     */
+    public HurtAction(Consumable consumable) {
+        this.consumable= consumable;
+        this.hitPoints = consumable.getHitPoints();
+    }
+
+    /**
+     * Perform the HealAction.
+     *
+     * @param actor The actor obtaining the healing.
+     * @param map The map the actor is on.
+     * @return a description of the healing is done.
+     */
+    @Override
+    public String execute(Actor actor, GameMap map) {
+        actor.hurt(hitPoints);
+        actor.removeItemFromInventory((Item) consumable);
+        return actor + " consumed " + consumable  + " that has expired and hurt " + hitPoints + " points.";
+        }
+    /**
+     * Describe the HealAction that has performed.
+     * @param actor The actor obtaining the healing.
+     * @return the description of the healing is done to be displayed on the menu.
+     */
+    @Override
+    public String menuDescription(Actor actor) {
+        return actor + " consumes " + consumable;
+    }
+}
+
+
