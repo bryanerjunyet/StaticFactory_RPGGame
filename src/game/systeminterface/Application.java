@@ -7,10 +7,12 @@ import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.FancyGroundFactory;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.World;
-import game.actors.hostiles.HuntsmanSpider;
 import game.actors.player.Player;
 import game.grounds.*;
+import game.grounds.crater.AstronautSpawner;
+import game.grounds.crater.BugSpawner;
 import game.grounds.crater.Crater;
+import game.grounds.crater.SpiderSpawner;
 import game.grounds.trees.YoungTree;
 import game.items.scraps.LargeBolt;
 import game.items.weapons.MetalPipe;
@@ -33,11 +35,11 @@ public class Application {
         World world = new World(new Display());
 
         FancyGroundFactory groundFactory = new FancyGroundFactory(new Dirt(),
-                new Wall(), new Floor(), new Puddle(), new YoungTree(), new Crater());
+                new Wall(), new Floor(), new Puddle(), new YoungTree());
 
         List<String> map = Arrays.asList(
                         "...~~~~.........~~~...........",
-                        "...~~~~.....u.................",
+                        "...~~~~.......................",
                         "...~~~..............t.........",
                         "..............................",
                         ".............#####............",
@@ -45,10 +47,10 @@ public class Application {
                         "......t......#___#......t...~~",
                         ".............##_##.........~~~",
                         ".................~~........~~~",
-                        "......u.........~~~~.......~~~",
-                        ".............~~~~~~~...u....~~",
+                        "................~~~~.......~~~",
+                        ".............~~~~~~~........~~",
                         "......~.....~~~~~~~~.........~",
-                        ".....~~~...~~~u~~~~~..........",
+                        ".....~~~...~~~~~~~~~..........",
                         ".....~~~~~~~~~~~~~~~~........~",
                         ".....~~~~~~~~~~~~~~~~~~~....~~");
 
@@ -57,7 +59,10 @@ public class Application {
 
         displayFancyMessage(FancyMessage.TITLE);
 
-        gameMap.at(7, 9).addActor(new HuntsmanSpider());
+        gameMap.at(6, 12).setGround(new Crater(new AstronautSpawner()));
+        gameMap.at(15, 12).setGround(new Crater(new BugSpawner()));
+        gameMap.at(22, 12).setGround(new Crater(new SpiderSpawner()));
+
         gameMap.at(4, 9).addItem(new MetalSheet());
         gameMap.at(4, 4).addItem(new MetalSheet());
         gameMap.at(8, 4).addItem(new LargeBolt());
