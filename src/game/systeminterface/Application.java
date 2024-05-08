@@ -10,6 +10,7 @@ import edu.monash.fit2099.engine.positions.World;
 import game.actors.hostiles.HuntsmanSpider;
 import game.actors.player.Player;
 import game.grounds.*;
+import game.grounds.computer.Terminal;
 import game.grounds.crater.Crater;
 import game.grounds.trees.YoungTree;
 import game.items.scraps.LargeBolt;
@@ -33,7 +34,7 @@ public class Application {
         World world = new World(new Display());
 
         FancyGroundFactory groundFactory = new FancyGroundFactory(new Dirt(),
-                new Wall(), new Floor(), new Puddle(), new YoungTree(), new Crater());
+                new Wall(), new Floor(), new Puddle(), new YoungTree(), new Crater(), new Terminal());
 
         List<String> map = Arrays.asList(
                         "...~~~~.........~~~...........",
@@ -41,7 +42,7 @@ public class Application {
                         "...~~~..............t.........",
                         "..............................",
                         ".............#####............",
-                        ".............#___#...........~",
+                        ".............#_=_#...........~",
                         "......t......#___#......t...~~",
                         ".............##_##.........~~~",
                         ".................~~........~~~",
