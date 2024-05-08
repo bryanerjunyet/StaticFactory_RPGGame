@@ -21,7 +21,7 @@ import java.util.Map;
  * @author Er Jun Yet
  */
 public abstract class Hostile extends Actor{
-    private Map<Integer, Behaviour> behaviours = new HashMap<>();
+    protected Map<Integer, Behaviour> behaviours = new HashMap<>();
 
     /**
      * The constructor of the Hostile class.
@@ -29,7 +29,6 @@ public abstract class Hostile extends Actor{
      */
     public Hostile(String newHostile, char newHostileDisplay, int newHitPoints) {
         super(newHostile, newHostileDisplay, newHitPoints);
-        this.behaviours.put(0, new AttackBehaviour());
         this.behaviours.put(999, new WanderBehaviour());
         this.addCapability(Status.HOSTILE_TO_PLAYER);
     }
