@@ -1,6 +1,8 @@
 package game.actors.hostiles;
 
 import edu.monash.fit2099.engine.weapons.IntrinsicWeapon;
+import game.behaviours.AttackBehaviour;
+import game.status.Status;
 
 /**
  * Class representing the HuntsmanSpider hostile character.
@@ -14,6 +16,8 @@ public class HuntsmanSpider extends Hostile {
      */
     public HuntsmanSpider() {
         super("Huntsman Spider", '8', 1);
+        this.behaviours.put(0, new AttackBehaviour());
+        this.addCapability(Status.DANGER_TO_PLAYER);
     }
 
     /**
