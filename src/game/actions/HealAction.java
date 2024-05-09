@@ -35,11 +35,15 @@ public class HealAction extends Action {
      */
     @Override
     public String execute(Actor actor, GameMap map) {
-        actor.heal(hitPoints);
-        actor.removeItemFromInventory((Item) consumable);
-        return actor + " consumed " + consumable + " to heal " + hitPoints + " points.";
+        for (Item item : actor.getItemInventory()) {
+            if (item.equals(consumable)) {
+                actor.heal(hitPoints);
+                actor.removeItemFromInventory(item);
+                return consumable.consume(actor) + " to heal " + hitPoints + " points.";
+            }
+        }
+        return consumable.consume(actor) + " to heal " + hitPoints + " points.";
     }
-
 
 
     /**
