@@ -5,4 +5,6 @@ import edu.monash.fit2099.engine.actors.Actor;
 public interface Consumable {
 
     int getHitPoints();
+
+    String consume(Actor actor);
 }
