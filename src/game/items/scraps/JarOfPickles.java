@@ -34,6 +34,10 @@ public class JarOfPickles extends Item implements Consumable{
         return actions;
     }
 
+    public String consume(Actor actor){
+        return actor + " consumed " + this;
+    }
+
     private int chanceToHit() {
         return 50;
     }
