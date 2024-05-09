@@ -43,6 +43,10 @@ public abstract class Fruit extends Item implements Consumable {
         return hitPoints;
     }
 
+    public String consume(Actor actor){
+        return actor + " consumed " + this;
+    }
+
     /**
      * List of allowable actions that the fruit can perform to the current actor.
      *
