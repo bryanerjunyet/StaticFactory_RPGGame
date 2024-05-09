@@ -31,7 +31,7 @@ public class HurtAction extends Action {
     public String execute(Actor actor, GameMap map) {
         actor.hurt(hitPoints);
         actor.removeItemFromInventory((Item) consumable);
-        return actor + " consumed " + consumable  + " that has expired and hurt " + hitPoints + " points.";
+        return consumable.consume(actor) + " that has expired. " + actor + " feels sick.";
         }
     /**
      * Describe the HealAction that has performed.
