@@ -6,7 +6,7 @@ import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
 import game.actions.BuyAction;
-import game.items.scraps.Buyable;
+import game.items.scraps.Purchasable;
 import game.items.scraps.DragonSlayerSword;
 import game.items.scraps.EnergyDrink;
 import game.items.scraps.ToiletPaperRoll;
@@ -21,7 +21,7 @@ import java.util.List;
  * @author Er Jun Yet
  */
 public class Terminal extends Ground {
-    private List<Buyable> purchasableItems;
+    private List<Purchasable> purchasableItems;
     /**
      * Constructor of Computer Terminal.
      */
@@ -30,8 +30,8 @@ public class Terminal extends Ground {
         this.purchasableItems = setUpPurchasableItems();
     }
 
-    public List<Buyable> setUpPurchasableItems() {
-        List<Buyable> purchasableItems = new ArrayList<>();
+    public List<Purchasable> setUpPurchasableItems() {
+        List<Purchasable> purchasableItems = new ArrayList<>();
         purchasableItems.add(new EnergyDrink());
         purchasableItems.add(new DragonSlayerSword());
         purchasableItems.add(new ToiletPaperRoll());
@@ -44,7 +44,7 @@ public class Terminal extends Ground {
         for (Exit exit : location.getExits()){
             Location destination= exit.getDestination();
             if (destination.containsAnActor()) {
-                for (Buyable purchasableItem : purchasableItems){
+                for (Purchasable purchasableItem : purchasableItems){
                     actions.add(new BuyAction(purchasableItem, purchasableItem.getPrice()));
                 }
                 return actions;

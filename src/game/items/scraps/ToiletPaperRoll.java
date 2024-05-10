@@ -9,7 +9,7 @@ import edu.monash.fit2099.engine.items.Item;
  * @author Chew Ken Yang
  */
 
-public class ToiletPaperRoll extends Item implements Buyable{
+public class ToiletPaperRoll extends Item implements Purchasable {
     private int price;
     public ToiletPaperRoll() {
         super("ToiletPaperRoll", 's', true);

@@ -11,7 +11,7 @@ import game.actions.HealAction;
  * @author Chew Ken Yang
  */
 
-public class EnergyDrink extends Item implements Consumable, Buyable {
+public class EnergyDrink extends Item implements Consumable, Purchasable {
     private int price;
     private int hitPoints;
     public EnergyDrink() {
