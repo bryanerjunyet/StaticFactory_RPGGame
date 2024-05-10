@@ -8,6 +8,10 @@ import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 
+/**
+ * A class that figures out a MoveAction that will move the actor one step
+ * closer to a target Actor.
+ */
 public class FollowBehaviour implements Behaviour {
     private final Actor target;
 
@@ -20,6 +24,13 @@ public class FollowBehaviour implements Behaviour {
         this.target = subject;
     }
 
+    /**
+     * Returns a MoveActorAction that will move the actor one step closer to the target Actor.
+     *
+     * @param actor the Actor to move
+     * @param map the GameMap containing the Actor
+     * @return a MoveActorAction or null if actor is already adjacent to the target
+     */
     @Override
     public Action getAction(Actor actor, GameMap map) {
         if(!map.contains(target) || !map.contains(actor))
@@ -31,7 +42,8 @@ public class FollowBehaviour implements Behaviour {
         int currentDistance = distance(here, there);
         for (Exit exit : here.getExits()) {
             Location destination = exit.getDestination();
-            if (destination.canActorEnter(actor)) {
+            boolean canEnter = destination.canActorEnter(actor);
+            if (canEnter) {
                 int newDistance = distance(destination, there);
                 if (newDistance < currentDistance) {
                     return new MoveActorAction(destination, exit.getName());
