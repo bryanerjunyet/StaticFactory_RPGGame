@@ -11,6 +11,8 @@ import game.actors.hostiles.AlienBug;
 import game.actors.player.Player;
 import game.grounds.*;
 import game.grounds.computer.Terminal;
+import game.grounds.crater.AstronautSpawner;
+import game.grounds.crater.BugSpawner;
 import game.grounds.crater.Crater;
 import game.grounds.crater.SpiderSpawner;
 import game.grounds.trees.YoungTree;
@@ -38,24 +40,25 @@ public class Application {
         World world = new World(new Display());
 
         FancyGroundFactory groundFactory = new FancyGroundFactory(new Dirt(),
-                new Wall(), new Floor(), new Puddle(), new YoungTree(), new Crater(), new Terminal());
+                new Wall(), new Floor(), new Puddle(), new YoungTree());
 
         List<String> map = Arrays.asList(
-                        "...~~~~.........~~~...........",
-                        "...~~~~.....u.................",
-                        "...~~~..............t.........",
-                        "..............................",
-                        ".............#####............",
-                        ".............#_=_#...........~",
-                        "......t......#___#......t...~~",
-                        ".............##_##.........~~~",
-                        ".................~~........~~~",
-                        "......u.........~~~~.......~~~",
-                        ".............~~~~~~~...u....~~",
-                        "......~.....~~~~~~~~.........~",
-                        ".....~~~...~~~u~~~~~..........",
-                        ".....~~~~~~~~~~~~~~~~........~",
-                        ".....~~~~~~~~~~~~~~~~~~~....~~");
+                "...~~~~.........~~~...........",
+                "...~~~~.......................",
+                "...~~~..............t.........",
+                "..............................",
+                ".............#####............",
+                ".............#___#...........~",
+                "......t......#___#......t...~~",
+                ".............##_##.........~~~",
+                ".................~~........~~~",
+                "................~~~~.......~~~",
+                ".............~~~~~~~........~~",
+                "......~.....~~~~~~~~.........~",
+                ".....~~~...~~~~~~~~~..........",
+                ".....~~~~~~~~~~~~~~~~........~",
+                ".....~~~~~~~~~~~~~~~~~~~....~~");
+
 
         GameMap gameMap = new GameMap(groundFactory, map);
         world.addGameMap(gameMap);
@@ -87,6 +90,8 @@ public class Application {
         Player player = new Player("Intern", '@', 4);
         world.addPlayer(player, gameMap.at(15, 6));
 
+        gameMap.at(15,5).setGround(new Terminal());
+
         world.run();
         displayFancyMessage(FancyMessage.YOU_ARE_FIRED);
     }
@@ -104,6 +109,6 @@ public class Application {
                 exception.printStackTrace();
             }
         }
-    }// test
+    }
 
 }
