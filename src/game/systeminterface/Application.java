@@ -16,7 +16,9 @@ import game.grounds.crater.Crater;
 import game.grounds.crater.SpiderSpawner;
 import game.grounds.trees.YoungTree;
 import game.items.fruits.LargeFruit;
+import game.items.scraps.JarOfPickles;
 import game.items.scraps.LargeBolt;
+import game.items.scraps.PotOfGold;
 import game.items.weapons.MetalPipe;
 import game.items.scraps.MetalSheet;
 
@@ -40,21 +42,21 @@ public class Application {
                 new Wall(), new Floor(), new Puddle(), new YoungTree());
 
         List<String> map = Arrays.asList(
-                        "...~~~~.........~~~...........",
-                        "...~~~~.......................",
-                        "...~~~..............t.........",
-                        "..............................",
-                        ".............#####............",
-                        ".............#___#...........~",
-                        "......t......#___#......t...~~",
-                        ".............##_##.........~~~",
-                        ".................~~........~~~",
-                        "................~~~~.......~~~",
-                        ".............~~~~~~~........~~",
-                        "......~.....~~~~~~~~.........~",
-                        ".....~~~...~~~~~~~~~..........",
-                        ".....~~~~~~~~~~~~~~~~........~",
-                        ".....~~~~~~~~~~~~~~~~~~~....~~");
+                "...~~~~.........~~~...........",
+                "...~~~~.......................",
+                "...~~~..............t.........",
+                "..............................",
+                ".............#####............",
+                ".............#___#...........~",
+                "......t......#___#......t...~~",
+                ".............##_##.........~~~",
+                ".................~~........~~~",
+                "................~~~~.......~~~",
+                ".............~~~~~~~........~~",
+                "......~.....~~~~~~~~.........~",
+                ".....~~~...~~~~~~~~~..........",
+                ".....~~~~~~~~~~~~~~~~........~",
+                ".....~~~~~~~~~~~~~~~~~~~....~~");
 
         GameMap gameMap = new GameMap(groundFactory, map);
         world.addGameMap(gameMap);
@@ -79,6 +81,9 @@ public class Application {
         gameMap.at(4, 4).addItem(new MetalSheet());
         gameMap.at(8, 4).addItem(new LargeBolt());
         gameMap.at(14, 8).addItem(new MetalPipe());
+        gameMap.at(5,5).addItem(new JarOfPickles());
+        gameMap.at(14,9).addItem(new PotOfGold());
+
 
         Player player = new Player("Intern", '@', 4);
         world.addPlayer(player, gameMap.at(15, 6));
