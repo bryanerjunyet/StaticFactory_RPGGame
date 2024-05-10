@@ -25,15 +25,7 @@ public class Puddle extends Ground implements Consumable {
         this.hitPoints = 1;
     }
 
-//    public ActionList allowableActions(Actor actor, Location location, String direction) {
-//        ActionList actions = new ActionList();
-//        if (location.containsAnActor()) {
-//            actions.add(new IncreaseMaxHealthAction(this,getHitPoints()));
-//            return actions;
-//        }
-//        return actions;
-//    }
-        public ActionList allowableActions(Actor actor, Location location, String direction) {
+    public ActionList allowableActions(Actor actor, Location location, String direction) {
         ActionList actions = new ActionList();
         if (location.containsAnActor()) {
             actions.add(new HealAction(this));
