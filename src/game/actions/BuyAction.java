@@ -2,25 +2,34 @@ package game.actions;
 
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
-import edu.monash.fit2099.engine.weapons.Weapon;
+import game.items.scraps.Purchasable;
+
 
 public class BuyAction extends Action {
 
-    private Actor purchase;
+    private Purchasable purchasable;
+    private int price;
 
     /**
      * Constructor.
      *
-     * @param purchase the Actor to purchase
+     * @param purchasable the Actor to purchase
      */
-    public BuyAction(Actor purchase) {
-        this.purchase = purchase;
+    public BuyAction(Purchasable purchasable, int price) {
+        this.purchasable = purchasable;
+        this.price = price;
     }
     @Override
     public String execute(Actor actor, GameMap map) {
-
-        String result = actor + " " + purchase;
+        actor.deductBalance(price);
+        if(purchasable.paymentProcess()) {
+            actor.addItemToInventory((Item) purchasable);
+            String result = actor + " purchased " + purchasable + "at the price of " + price + " gold";
+            return result;
+        }
+        String result = actor + " purchased " + purchasable + " but it has disappear with " + price + " gold";
         return result;
     }
 
@@ -31,6 +40,7 @@ public class BuyAction extends Action {
      */
     @Override
     public String menuDescription(Actor actor) {
-        return actor + " purchases " + purchase;
+        return actor + " purchases " + purchasable;
     }
 }
+
