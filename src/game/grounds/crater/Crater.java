@@ -14,9 +14,9 @@ public class Crater extends Ground {
     /**
      * Constructor of Crater.
      */
-    public Crater() {
+    public Crater(Spawner newSpawner) {
         super('u');
-        spawner = new SpiderSpawner();
+        this.spawner = newSpawner;
     }
 
     /**

@@ -7,13 +7,17 @@ import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.FancyGroundFactory;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.World;
-import game.actors.hostiles.HuntsmanSpider;
+import game.actors.hostiles.AlienBug;
 import game.actors.player.Player;
 import game.grounds.*;
 import game.grounds.computer.Terminal;
 import game.grounds.crater.Crater;
+import game.grounds.crater.SpiderSpawner;
 import game.grounds.trees.YoungTree;
+import game.items.fruits.LargeFruit;
+import game.items.scraps.JarOfPickles;
 import game.items.scraps.LargeBolt;
+import game.items.scraps.PotOfGold;
 import game.items.weapons.MetalPipe;
 import game.items.scraps.MetalSheet;
 
@@ -58,11 +62,27 @@ public class Application {
 
         displayFancyMessage(FancyMessage.TITLE);
 
-        gameMap.at(7, 9).addActor(new HuntsmanSpider());
+        gameMap.at(6, 12).setGround(new Crater(new AstronautSpawner()));
+        gameMap.at(15, 12).setGround(new Crater(new BugSpawner()));
+        gameMap.at(22, 12).setGround(new Crater(new SpiderSpawner()));
+
+        //TESTING StealAction
+        gameMap.at(4,9).addActor(new AlienBug());
         gameMap.at(4, 9).addItem(new MetalSheet());
+        gameMap.at(4, 9).addItem(new MetalSheet());
+        gameMap.at(4, 9).addItem(new MetalSheet());
+        gameMap.at(4, 9).addItem(new MetalSheet());
+        gameMap.at(4, 9).addItem(new LargeBolt());
+        gameMap.at(4, 9).addItem(new LargeBolt());
+        gameMap.at(4, 9).addItem(new LargeBolt());
+        gameMap.at(4, 9).addItem(new LargeFruit());
+
         gameMap.at(4, 4).addItem(new MetalSheet());
         gameMap.at(8, 4).addItem(new LargeBolt());
         gameMap.at(14, 8).addItem(new MetalPipe());
+        gameMap.at(5,5).addItem(new JarOfPickles());
+        gameMap.at(14,9).addItem(new PotOfGold());
+
 
         Player player = new Player("Intern", '@', 4);
         world.addPlayer(player, gameMap.at(15, 6));

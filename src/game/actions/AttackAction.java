@@ -2,9 +2,11 @@ package game.actions;
 
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.weapons.Weapon;
 
+import java.util.List;
 import java.util.Random;
 
 /**
@@ -77,6 +79,11 @@ public class AttackAction extends Action {
         String result = actor + " " + weapon.verb() + " " + target + " for " + damage + " damage.";
         target.hurt(damage);
         if (!target.isConscious()) {
+            //When died, drop possession of items
+            List<Item> items = target.getItemInventory();
+            for (Item item : items) {
+                map.locationOf(target).addItem(item);
+            }
             result += "\n" + target.unconscious(actor, map);
         }
 
