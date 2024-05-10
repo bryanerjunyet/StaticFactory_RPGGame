@@ -35,9 +35,11 @@ public class Player extends Actor {
      * @return Player's HP status
      */
     public String playerStatus(){
-        return name + " HP: " +
-                this.getAttribute(BaseActorAttributes.HEALTH) + "/" +
-                this.getAttributeMaximum(BaseActorAttributes.HEALTH);
+        String display = "";
+        display += name + " HP: " + this.getAttribute(BaseActorAttributes.HEALTH) + "/" + this.getAttributeMaximum(BaseActorAttributes.HEALTH)+"\n";
+        display += name + " Wallet: " + this.getBalance();
+        return display;
+
     }
 
     /**
