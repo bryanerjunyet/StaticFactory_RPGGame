@@ -10,6 +10,9 @@ import game.actions.StealAction;
 import java.util.List;
 import java.util.Random;
 
+/**
+ * A class that figures out a StealAction that will steal an item from the ground.
+ */
 public class StealBehaviour implements Behaviour {
     /**
      * AttackAction to be obtained from the AttackBehaviour.
