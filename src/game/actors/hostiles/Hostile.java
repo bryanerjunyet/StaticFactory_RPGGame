@@ -9,11 +9,10 @@ import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.status.Status;
 import game.actions.AttackAction;
-import game.behaviours.AttackBehaviour;
 import game.behaviours.WanderBehaviour;
 
-import java.util.HashMap;
-import java.util.Map;
+
+import java.util.TreeMap;
 
 /**
  * Class representing a general Hostile character.
@@ -21,7 +20,9 @@ import java.util.Map;
  * @author Er Jun Yet
  */
 public abstract class Hostile extends Actor{
-    protected Map<Integer, Behaviour> behaviours = new HashMap<>();
+//    protected Map<Integer, Behaviour> behaviours = new HashMap<>();
+    protected TreeMap<Integer, Behaviour> behaviours = new TreeMap<>();
+    protected Status myStatus = Status.HOSTILE_TO_PLAYER;
 
     /**
      * The constructor of the Hostile class.
@@ -30,7 +31,8 @@ public abstract class Hostile extends Actor{
     public Hostile(String newHostile, char newHostileDisplay, int newHitPoints) {
         super(newHostile, newHostileDisplay, newHitPoints);
         this.behaviours.put(999, new WanderBehaviour());
-        this.addCapability(Status.HOSTILE_TO_PLAYER);
+        this.addCapability(myStatus);
+
     }
 
     /**
