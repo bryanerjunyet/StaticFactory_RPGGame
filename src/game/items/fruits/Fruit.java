@@ -4,13 +4,14 @@ import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.items.Item;
 import game.actions.HealAction;
+import game.items.scraps.Consumable;
 
 /**
  * A class that represents a general Fruit.
  * Edited by:
  * @author Er Jun Yet
  */
-public abstract class Fruit extends Item {
+public abstract class Fruit extends Item implements Consumable {
     private String fruit;
     private int hitPoints;
 
@@ -40,6 +41,10 @@ public abstract class Fruit extends Item {
      */
     public int getHitPoints() {
         return hitPoints;
+    }
+
+    public String consume(Actor actor){
+        return actor + " consumed " + this;
     }
 
     /**
