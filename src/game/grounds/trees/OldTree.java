@@ -1,7 +1,7 @@
 package game.grounds.trees;
 
 import edu.monash.fit2099.engine.positions.Location;
-import game.items.fruits.LargeFruit;
+import game.items.foods.fruits.LargeFruit;
 
 /**
  * A class that represents a mature Inheritree.

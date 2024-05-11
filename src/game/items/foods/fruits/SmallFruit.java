@@ -1,4 +1,4 @@
-package game.items.fruits;
+package game.items.foods.fruits;
 
 /**
  * A class that represents a small Fruit.

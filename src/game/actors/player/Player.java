@@ -16,6 +16,7 @@ import game.status.Status;
  * @author Adrian Kristanto
  * Modified by:
  * @author Er Jun Yet
+ * @author Gan Ruiqi
  */
 public class Player extends Actor {
     /**
@@ -31,8 +32,8 @@ public class Player extends Actor {
     }
 
     /**
-     * Display Player's HP status every round
-     * @return Player's HP status
+     * Display Player's HP and wallet balance status every round
+     * @return Player's HP and wallet balance status
      */
     public String playerStatus(){
         String display = "";

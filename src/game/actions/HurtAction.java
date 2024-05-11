@@ -4,8 +4,13 @@ import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
-import game.items.scraps.Consumable;
+import game.items.foods.Consumable;
 
+/**
+ * Class representing the HurtAction by an Actor
+ * Created by:
+ * @author Gan Ruiqi
+ */
 public class HurtAction extends Action {
     private Consumable consumable;
     private int hitPoints;
@@ -21,11 +26,11 @@ public class HurtAction extends Action {
     }
 
     /**
-     * Perform the HealAction.
+     * Perform the HurtAction.
      *
-     * @param actor The actor obtaining the healing.
+     * @param actor The actor obtaining the hurting.
      * @param map The map the actor is on.
-     * @return a description of the healing is done.
+     * @return a description of the hurting is done.
      */
     @Override
     public String execute(Actor actor, GameMap map) {
@@ -33,10 +38,11 @@ public class HurtAction extends Action {
         actor.removeItemFromInventory((Item) consumable);
         return consumable.consume(actor) + " that has expired. " + actor + " feels sick.";
         }
+
     /**
-     * Describe the HealAction that has performed.
+     * Describe the HurtAction that has performed.
      * @param actor The actor obtaining the healing.
-     * @return the description of the healing is done to be displayed on the menu.
+     * @return the description of the hurting is done to be displayed on the menu.
      */
     @Override
     public String menuDescription(Actor actor) {

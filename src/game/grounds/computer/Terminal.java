@@ -7,8 +7,8 @@ import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
 import game.actions.BuyAction;
 import game.items.scraps.Purchasable;
-import game.items.scraps.DragonSlayerSword;
-import game.items.scraps.EnergyDrink;
+import game.items.weapons.DragonSlayerSword;
+import game.items.foods.EnergyDrink;
 import game.items.scraps.ToiletPaperRoll;
 
 

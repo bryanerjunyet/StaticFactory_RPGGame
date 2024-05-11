@@ -4,12 +4,14 @@ import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
-import game.items.scraps.Consumable;
+import game.items.foods.Consumable;
 
 /**
- * Class representing the HealAction to an Actor
- * Edited by:
+ * Class representing the HealAction by an Actor
+ * Created by:
  * @author Er Jun Yet
+ * Modified by:
+ * @author Gan Ruiqi
  */
 public class HealAction extends Action {
     private Consumable consumable;

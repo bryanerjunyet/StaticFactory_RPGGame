@@ -1,9 +1,11 @@
-package game.items.scraps;
+package game.items.foods;
 
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.items.Item;
 import game.actions.HealAction;
+import game.items.foods.Consumable;
+import game.items.scraps.Purchasable;
 
 /**
  * A class that represents an energy drink.
@@ -18,10 +20,6 @@ public class EnergyDrink extends Item implements Consumable, Purchasable {
         super("EnergyDrink", '*', true);
         this.price = 10;
         this.hitPoints = 1;
-    }
-
-    public String consume(Actor actor){
-        return actor + " consumed " + this;
     }
 
     public String buy(Actor actor){

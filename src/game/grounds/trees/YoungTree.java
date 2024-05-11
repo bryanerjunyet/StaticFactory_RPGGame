@@ -1,7 +1,7 @@
 package game.grounds.trees;
 
 import edu.monash.fit2099.engine.positions.Location;
-import game.items.fruits.SmallFruit;
+import game.items.foods.fruits.SmallFruit;
 
 /**
  * A class that represents a young Inheritree.
