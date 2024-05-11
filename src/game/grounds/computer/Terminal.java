@@ -17,18 +17,25 @@ import java.util.List;
 
 /**
  * A class that represents Terminal that allow player to purchase items .
- * Edited by:
+ * Edited by: Chew Ken Yang and Ang Qiao Xin
  * @author Er Jun Yet
  */
 public class Terminal extends Ground {
     private List<Purchasable> purchasableItems;
     /**
-     * Constructor of Computer Terminal.
+     * Constructor for the Terminal.
+     * Initializes the terminal with purchasable items.
      */
     public Terminal() {
         super('=');
         this.purchasableItems = setUpPurchasableItems();
     }
+
+    /**
+     * Sets up the list of purchasable items available at the terminal.
+     *
+     * @return a list of purchasable items
+     */
 
     public List<Purchasable> setUpPurchasableItems() {
         List<Purchasable> purchasableItems = new ArrayList<>();
@@ -38,6 +45,14 @@ public class Terminal extends Ground {
         return purchasableItems;
     }
 
+    /**
+     * Determines the actions that are allowable for an actor at the terminal location.
+     *
+     * @param actor the actor performing the actions
+     * @param location the location of the terminal
+     * @param direction the direction of the actor relative to the terminal
+     * @return a list of allowable actions for the actor at the terminal
+     */
     @Override
     public ActionList allowableActions(Actor actor, Location location, String direction) {
         ActionList actions = new ActionList();
@@ -53,11 +68,16 @@ public class Terminal extends Ground {
         return null;
     }
 
+    /**
+     * Determines whether an actor can enter the terminal location.
+     *
+     * @param actor the actor trying to enter
+     * @return true if the actor can enter, false otherwise
+     */
     @Override
     public boolean canActorEnter(Actor actor) {
         return false;
     }
-
 }
 
 
