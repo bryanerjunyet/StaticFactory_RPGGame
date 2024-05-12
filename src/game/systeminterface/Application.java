@@ -8,6 +8,7 @@ import edu.monash.fit2099.engine.positions.FancyGroundFactory;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.World;
 import game.actors.hostiles.AlienBug;
+import game.actors.hostiles.SuspiciousAstronaut;
 import game.actors.player.Player;
 import game.grounds.*;
 import game.grounds.computer.Terminal;
@@ -69,7 +70,6 @@ public class Application {
         gameMap.at(15, 12).setGround(new Crater(new BugSpawner()));
         gameMap.at(22, 12).setGround(new Crater(new SpiderSpawner()));
 
-        //TESTING StealAction
         gameMap.at(4,9).addActor(new AlienBug());
         gameMap.at(4, 9).addItem(new MetalSheet());
         gameMap.at(4, 9).addItem(new MetalSheet());

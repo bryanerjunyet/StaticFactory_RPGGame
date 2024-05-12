@@ -16,7 +16,7 @@ public class SuspiciousAstronaut extends Hostile {
      * Add AttackBehaviour to the behaviours of SuspiciousAstronaut.
      */
     public SuspiciousAstronaut() {
-        super("Suspicious Astronaut", 'ඞ', 99);
+        super("Suspicious Astronaut", '\u0D9E', 99);
         this.behaviours.put(0, new AttackBehaviour());
         this.addCapability(Status.DANGER_TO_PLAYER);
     }
