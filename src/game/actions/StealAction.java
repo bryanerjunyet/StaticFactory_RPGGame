@@ -8,7 +8,7 @@ import edu.monash.fit2099.engine.positions.GameMap;
 
 /**
  * A class that figures out a StealAction that will steal an item from the ground.
- * Edited by:
+ * Created by:
  * @author Er Jun Yet and Ang Qiao Xin
  */
 public class StealAction extends Action {

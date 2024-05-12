@@ -5,7 +5,7 @@ import edu.monash.fit2099.engine.positions.Location;
 
 /**
  * A class that represents the crater that spawns hostiles.
- * Edited by:
+ * Created by:
  * @author Er Jun Yet
  */
 public class Crater extends Ground {

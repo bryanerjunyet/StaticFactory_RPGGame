@@ -15,8 +15,7 @@ import game.status.Status;
  * Created by:
  * @author Adrian Kristanto
  * Modified by:
- * @author Er Jun Yet
- * @author Gan Ruiqi
+ * @author Er Jun Yet and Gan Ruiqi
  */
 public class Player extends Actor {
     /**
@@ -29,7 +28,6 @@ public class Player extends Actor {
     public Player(String name, char displayChar, int hitPoints) {
         super(name, displayChar, hitPoints);
         this.addCapability(Status.HOSTILE_TO_ENEMY);
-//        this.addCapability(Status.TRADE_CAPABLE);
     }
 
     /**

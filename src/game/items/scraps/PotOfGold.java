@@ -25,6 +25,7 @@ public class PotOfGold extends Item {
      * @param owner The actor owning the PotOfGold.
      * @return An ActionList containing the allowable actions, including CollectAction.
      */
+    @Override
     public ActionList allowableActions(Actor owner) {
         ActionList actions = new ActionList();
         actions.add(new CollectAction(this,10));

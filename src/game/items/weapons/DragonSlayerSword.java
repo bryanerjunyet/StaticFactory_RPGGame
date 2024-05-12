@@ -10,7 +10,7 @@ import game.status.Status;
 
 /**
  * A class that represents a Dragon Slayer Sword.
- * Edited by:
+ * Created by:
  * @author Chew Ken Yang and Ang Qiao Xin
  */
 
@@ -45,6 +45,7 @@ public class DragonSlayerSword extends WeaponItem implements Purchasable {
      *
      * @return the price of the dragon slayer sword
      */
+    @Override
     public int getPrice(){
         return price;
     }
@@ -55,6 +56,7 @@ public class DragonSlayerSword extends WeaponItem implements Purchasable {
      *
      * @return true if the payment process is successful, false otherwise
      */
+    @Override
     public boolean paymentProcess(){
         if (Math.random() <= 0.5){
             return false;

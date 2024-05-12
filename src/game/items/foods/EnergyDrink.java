@@ -9,7 +9,7 @@ import game.items.scraps.Purchasable;
 
 /**
  * A class that represents an energy drink.
- * Edited by:
+ * Created by:
  * @author Chew Ken Yang and Ang Qiao Xin
  */
 
@@ -22,7 +22,6 @@ public class EnergyDrink extends Item implements Consumable, Purchasable {
      * Initializes the energy drink with its name, symbol, and availability.
      * Sets its price and hit points.
      */
-
     public EnergyDrink() {
         super("Energy Drink", '*', true);
         this.price = 10;
@@ -35,7 +34,7 @@ public class EnergyDrink extends Item implements Consumable, Purchasable {
      *
      * @return the hit points restored by the energy drink
      */
-
+    @Override
     public int getHitPoints(){
         return hitPoints;
     }
@@ -46,7 +45,7 @@ public class EnergyDrink extends Item implements Consumable, Purchasable {
      *
      * @return the price of the energy drink
      */
-
+    @Override
     public int getPrice(){
         if (Math.random() <= 0.2){
             return price * 2;
@@ -59,7 +58,7 @@ public class EnergyDrink extends Item implements Consumable, Purchasable {
      *
      * @return true if the payment process is successful, false otherwise
      */
-
+    @Override
     public boolean paymentProcess(){
         return true;
     }
@@ -71,7 +70,7 @@ public class EnergyDrink extends Item implements Consumable, Purchasable {
      * @param owner the actor owning the energy drink
      * @return a list of allowable actions for the owner
      */
-
+    @Override
     public ActionList allowableActions(Actor owner) {
         ActionList actions = new ActionList();
         actions.add(new HealAction(this));

@@ -16,7 +16,7 @@ import java.util.TreeMap;
 
 /**
  * Class representing a general Hostile character.
- * Edited by:
+ * Created by:
  * @author Er Jun Yet
  */
 public abstract class Hostile extends Actor{

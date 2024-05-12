@@ -15,7 +15,7 @@ import java.util.Random;
 
 /**
  * Class representing an AlienBug character.
- * Edited by:
+ * Created by:
  * @author Er Jun Yet
  */
 public class AlienBug extends Hostile{

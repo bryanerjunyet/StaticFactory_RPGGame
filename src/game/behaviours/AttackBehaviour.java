@@ -11,7 +11,7 @@ import game.actions.AttackAction;
 
 /**
  * Class representing the AttackBehaviour by an Actor or NPC
- * Edited by:
+ * Created by:
  * @author Er Jun Yet
  */
 public class AttackBehaviour implements Behaviour {

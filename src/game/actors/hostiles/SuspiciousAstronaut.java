@@ -6,8 +6,8 @@ import game.status.Status;
 
 /**
  * A class that represents the SuspiciousAstronaut hostile creature.
- * Edited by:
- * Er Jun Yet 580496
+ * Created by:
+ * @author Er Jun Yet
  */
 public class SuspiciousAstronaut extends Hostile {
 

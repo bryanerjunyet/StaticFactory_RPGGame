@@ -25,5 +25,4 @@ public interface Consumable {
     default String consume(Actor actor){
         return actor + " consumed " + this;
     }
-
 }

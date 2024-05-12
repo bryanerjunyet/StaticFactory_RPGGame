@@ -5,7 +5,7 @@ import game.actors.hostiles.AlienBug;
 
 /**
  * A class that represents the AlienBug spawner.
- * Edited by:
+ * Created by:
  * @author Er Jun Yet
  */
 public class BugSpawner implements Spawner {

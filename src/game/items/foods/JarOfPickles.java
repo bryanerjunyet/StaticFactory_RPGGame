@@ -29,6 +29,7 @@ public class JarOfPickles extends Item implements Consumable {
      *
      * @return The hit points of the JarOfPickles.
      */
+    @Override
     public int getHitPoints() {
         return hitPoints;
     }
@@ -50,5 +51,4 @@ public class JarOfPickles extends Item implements Consumable {
         }
         return actions;
     }
-
 }

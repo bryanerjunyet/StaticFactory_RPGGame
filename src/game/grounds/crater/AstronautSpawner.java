@@ -5,7 +5,7 @@ import game.actors.hostiles.SuspiciousAstronaut;
 
 /**
  * A class that represents the SuspiciousAstronaut spawner.
- * Edited by:
+ * Created by:
  * @author Er Jun Yet
  */
 public class AstronautSpawner implements Spawner{

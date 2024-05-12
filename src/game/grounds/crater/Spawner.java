@@ -4,7 +4,7 @@ import edu.monash.fit2099.engine.positions.Location;
 
 /**
  * A class that represents the spawner interface.
- * Edited by:
+ * Created by:
  * @author Er Jun Yet
  */
 public interface Spawner {

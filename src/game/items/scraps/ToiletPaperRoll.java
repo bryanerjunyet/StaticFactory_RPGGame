@@ -5,7 +5,7 @@ import edu.monash.fit2099.engine.items.Item;
 
 /**
  * A class that represents a Toilet Paper Roll.
- * Edited by:
+ * Created by:
  * @author Chew Ken Yang and Ang Qiao Xin
  */
 
@@ -28,6 +28,7 @@ public class ToiletPaperRoll extends Item implements Purchasable {
      *
      * @return the price of the toilet paper roll
      */
+    @Override
     public int getPrice(){
         if (Math.random() <= 0.75){
             return (price - 4);
@@ -41,6 +42,7 @@ public class ToiletPaperRoll extends Item implements Purchasable {
      *
      * @return true if the payment process is successful, false otherwise
      */
+    @Override
     public boolean paymentProcess(){
         return true;
     }

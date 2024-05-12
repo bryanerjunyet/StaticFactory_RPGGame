@@ -17,8 +17,8 @@ import java.util.List;
 
 /**
  * A class that represents Terminal that allow player to purchase items .
- * Edited by: Chew Ken Yang and Ang Qiao Xin
- * @author Er Jun Yet
+ * Created by:
+ * @author Chew Ken Yang and Ang Qiao Xin
  */
 public class Terminal extends Ground {
     private List<Purchasable> purchasableItems;

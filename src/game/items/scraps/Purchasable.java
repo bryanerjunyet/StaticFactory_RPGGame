@@ -4,16 +4,17 @@ import edu.monash.fit2099.engine.actors.Actor;
 
 /**
  * An interface representing items that can be purchased in the game.
- * Edited by: Ang Qiao Xin
+ * Created by:
+ * @author Ang Qiao Xin
  */
 
 public interface Purchasable {
+
     /**
      * Gets the price of the item.
      *
      * @return the price of the item
      */
-
     int getPrice();
 
     /**
@@ -22,7 +23,6 @@ public interface Purchasable {
      * @param actor the actor purchasing the item
      * @return a message indicating the outcome of the purchase
      */
-
     default String purchase(Actor actor){
         return actor + " purchases " + this;
     };
@@ -32,6 +32,5 @@ public interface Purchasable {
      *
      * @return true if the payment process is successful, false otherwise
      */
-
     boolean paymentProcess();
 }

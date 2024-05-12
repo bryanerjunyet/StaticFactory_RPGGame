@@ -10,7 +10,8 @@ import game.items.scraps.Purchasable;
  * This action represents that the actor can purchase things in the game.
  * This action deducts the price of the item from the actor's balance and adds
  * the purchased item to the actor's inventory.
- * Edited by: Ang Qiao Xin.
+ * Created by:
+ * @author Chew Ken Yang and Ang Qiao Xin.
  */
 public class BuyAction extends Action {
 
