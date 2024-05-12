@@ -26,7 +26,6 @@ public class DragonSlayerSword extends WeaponItem implements Purchasable {
      */
     public DragonSlayerSword() {
         super("Dragon Slayer Sword" , 'x' ,50 , "slashes",75);
-        //super("Dragon Slayer Sword", 'x', 50);
         this.price = 100;
         this.hitPoints = 1;
     }
