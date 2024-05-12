@@ -11,12 +11,13 @@ import edu.monash.fit2099.engine.positions.Location;
 /**
  * A class that figures out a MoveAction that will move the actor one step
  * closer to a target Actor.
+ * @author Er Jun Yet and Ang Qiao Xin
  */
 public class FollowBehaviour implements Behaviour {
     private final Actor target;
 
     /**
-     * Constructor.
+     * Constructor of FollowBehaviour to set the target Actor to follow.
      *
      * @param subject the Actor to follow
      */
