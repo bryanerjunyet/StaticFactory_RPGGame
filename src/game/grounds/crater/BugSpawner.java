@@ -9,7 +9,7 @@ public class BugSpawner implements Spawner {
     public void spawnHostiles(Location location) {
         if (Math.random() <= 0.1 && !location.containsAnActor()) {
             location.addActor(new AlienBug());
-        } //test
+        }
     }
 
 }
