@@ -4,8 +4,17 @@ import edu.monash.fit2099.engine.weapons.IntrinsicWeapon;
 import game.behaviours.AttackBehaviour;
 import game.status.Status;
 
+/**
+ * A class that represents the SuspiciousAstronaut hostile creature.
+ * Edited by:
+ * Er Jun Yet 580496
+ */
 public class SuspiciousAstronaut extends Hostile {
 
+    /**
+     * Constructor of SuspiciousAstronaut to create a new instance of SuspiciousAstronaut.
+     * Add AttackBehaviour to the behaviours of SuspiciousAstronaut.
+     */
     public SuspiciousAstronaut() {
         super("Suspicious Astronaut", 'ඞ', 99);
         this.behaviours.put(0, new AttackBehaviour());

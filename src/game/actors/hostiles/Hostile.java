@@ -20,13 +20,19 @@ import java.util.TreeMap;
  * @author Er Jun Yet
  */
 public abstract class Hostile extends Actor{
-//    protected Map<Integer, Behaviour> behaviours = new HashMap<>();
+
+    /**
+     * TreeMap to store the behaviours of the Hostile character.
+     */
     protected TreeMap<Integer, Behaviour> behaviours = new TreeMap<>();
+    /**
+     * Status of the Hostile character.
+     */
     protected Status myStatus = Status.HOSTILE_TO_PLAYER;
 
     /**
-     * The constructor of the Hostile class.
-     *
+     * The constructor of the Hostile class which creates a new instance of Hostile.
+     * Add WanderBehaviour to the behaviours of Hostile.
      */
     public Hostile(String newHostile, char newHostileDisplay, int newHitPoints) {
         super(newHostile, newHostileDisplay, newHitPoints);

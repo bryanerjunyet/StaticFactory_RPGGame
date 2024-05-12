@@ -13,14 +13,27 @@ import game.status.Status;
 
 import java.util.Random;
 
+/**
+ * Class representing an AlienBug character.
+ * Edited by:
+ * @author Er Jun Yet
+ */
 public class AlienBug extends Hostile{
 
+    /**
+     * Constructor for AlienBug and adds StealBehaviour to the behaviours of AlienBug.
+     *
+     */
     public AlienBug() {
         super(getName(), 'a', 2);
         this.behaviours.put(0, new StealBehaviour());
-//        this.addCapability(Status.HOSTILE_TO_PLAYER);
     }
 
+    /**
+     * Generates a random name for AlienBug.
+     *
+     * @return a random name for AlienBug
+     */
     private static String getName() {
         Random random = new Random();
         int codeNumber = random.nextInt(1000);
@@ -49,7 +62,6 @@ public class AlienBug extends Hostile{
                 }
             }
         }
-
         return super.playTurn(actions, lastAction, map, display);
     }
 
