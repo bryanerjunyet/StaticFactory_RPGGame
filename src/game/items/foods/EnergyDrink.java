@@ -24,7 +24,7 @@ public class EnergyDrink extends Item implements Consumable, Purchasable {
      */
 
     public EnergyDrink() {
-        super("EnergyDrink", '*', true);
+        super("Energy Drink", '*', true);
         this.price = 10;
         this.hitPoints = 1;
     }

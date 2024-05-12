@@ -18,7 +18,7 @@ public class ToiletPaperRoll extends Item implements Purchasable {
      * Sets its price.
      */
     public ToiletPaperRoll() {
-        super("ToiletPaperRoll", 's', true);
+        super("Toilet Paper Roll", 's', true);
         this.price = 5;
     }
 
