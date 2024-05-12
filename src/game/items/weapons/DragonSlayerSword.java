@@ -32,16 +32,6 @@ public class DragonSlayerSword extends WeaponItem implements Purchasable {
     }
 
     /**
-     * Handles the purchase of the dragon slayer sword by the specified actor.
-     *
-     * @param actor the actor purchasing the dragon slayer sword
-     * @return a message indicating the outcome of the purchase
-     */
-    public String buy(Actor actor){
-        return actor + "bought" + this;
-    }
-
-    /**
      * Get the hit points of the dragon slayer sword.
      *
      * @return the hit points of the dragon slayer sword

@@ -29,16 +29,6 @@ public class EnergyDrink extends Item implements Consumable, Purchasable {
         this.hitPoints = 1;
     }
 
-    /**
-     * Handles the purchase of the energy drink by the specified actor.
-     *
-     * @param actor the actor purchasing the energy drink
-     * @return a message indicating the outcome of the purchase
-     */
-
-    public String buy(Actor actor){
-        return actor + "bought" + this;
-    }
 
     /**
      * Get the hit points restored by consuming the energy drink.

@@ -35,15 +35,6 @@ public class ToiletPaperRoll extends Item implements Purchasable {
         return price;
     }
 
-    /**
-     * Handles the purchase of the toilet paper roll by the specified actor.
-     *
-     * @param actor the actor purchasing the toilet paper roll
-     * @return a message indicating the outcome of the purchase
-     */
-    public String buy(Actor actor){
-        return actor + "bought" + this;
-    }
 
     /**
      * Processes the payment for the toilet paper roll.

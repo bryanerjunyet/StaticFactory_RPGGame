@@ -36,13 +36,15 @@ public class BuyAction extends Action {
      */
     @Override
     public String execute(Actor actor, GameMap map) {
+        String result ="";
         actor.deductBalance(price);
         if(purchasable.paymentProcess()) {
             actor.addItemToInventory((Item) purchasable);
-            String result = actor + " purchased " + purchasable + "at the price of " + price + " gold";
-            return result;
+            result = purchasable.purchase(actor) + " at the price of " + price + " gold";
         }
-        String result = actor + " purchased " + purchasable + " but it has disappear with " + price + " gold";
+        else{
+            result = purchasable.purchase(actor) + " but it has disappear with " + price + " gold";
+        }
         return result;
     }
 
@@ -53,7 +55,7 @@ public class BuyAction extends Action {
      */
     @Override
     public String menuDescription(Actor actor) {
-        return actor + " purchases " + purchasable;
+        return purchasable.purchase(actor);
     }
 }
 

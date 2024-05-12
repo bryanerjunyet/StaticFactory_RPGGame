@@ -23,7 +23,9 @@ public interface Purchasable {
      * @return a message indicating the outcome of the purchase
      */
 
-    String buy(Actor actor);
+    default String purchase(Actor actor){
+        return actor + " purchases " + this;
+    };
 
     /**
      * Processes the payment for the item.
