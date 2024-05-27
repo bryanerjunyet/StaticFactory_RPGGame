@@ -19,13 +19,14 @@ import java.util.Random;
  * @author Er Jun Yet
  */
 public class AlienBug extends Hostile{
+    private static final int HIT_POINTS = 2;
 
     /**
      * Constructor for AlienBug and adds StealBehaviour to the behaviours of AlienBug.
      *
      */
     public AlienBug() {
-        super(getName(), 'a', 2);
+        super(getName(), 'a', HIT_POINTS);
         this.behaviours.put(0, new StealBehaviour());
     }
 
