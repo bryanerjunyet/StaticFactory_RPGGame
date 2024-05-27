@@ -5,7 +5,7 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.Location;
-import game.actions.ListenToAIDeviceAction;
+import game.actions.ListenAction;
 import game.status.Status;
 
 import java.util.ArrayList;
@@ -74,7 +74,7 @@ public class AIDevice extends Item implements Purchasable, Narratable{
     public ActionList allowableActions(Actor owner) {
         ActionList actions = new ActionList();
         if (isActiveSubscription()) {
-            actions.add(new ListenToAIDeviceAction(this));
+            actions.add(new ListenAction(this));
         }
         return actions;
     }
