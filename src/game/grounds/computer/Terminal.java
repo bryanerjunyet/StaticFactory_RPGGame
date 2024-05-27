@@ -6,6 +6,7 @@ import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
 import game.actions.BuyAction;
+import game.items.scraps.AIDevice;
 import game.items.scraps.Purchasable;
 import game.items.weapons.DragonSlayerSword;
 import game.items.foods.EnergyDrink;
@@ -42,6 +43,7 @@ public class Terminal extends Ground {
         purchasableItems.add(new EnergyDrink());
         purchasableItems.add(new DragonSlayerSword());
         purchasableItems.add(new ToiletPaperRoll());
+        purchasableItems.add(new AIDevice());
         return purchasableItems;
     }
 
