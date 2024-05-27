@@ -46,8 +46,6 @@ public class AIDevice extends Item implements Purchasable {
         return true;
     }
 
-    public boolean isActiveSubscription() {
-        return activeSubscription;
-    }
+
 
 }
