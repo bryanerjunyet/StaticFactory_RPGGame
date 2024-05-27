@@ -35,7 +35,6 @@ public class AIDevice extends Item implements Purchasable {
             }
         }
     }
-
     @Override
     public int getPrice() {
         return price;
