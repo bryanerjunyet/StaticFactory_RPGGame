@@ -14,13 +14,19 @@ import java.util.List;
 
 public class AIDevice extends Item implements Purchasable, Narratable{
     private static final int SUBSCRIPTION_FEE_INTERVAL = 5;
+    private static final int MIN_ITEMS_FOR_MONOLOGUE = 10;
+    private static final int MIN_BALANCE_FOR_MONOLOGUE = 50;
+    private static final int LOW_HEALTH_THRESHOLD = 2;
     private final int price;
     private int ticksSinceLastFee = 0;
     private boolean activeSubscription = true;
 
+    private List<String> monologues;
+
     public AIDevice() {
         super("Astley, an AI device", 'z', true);
         this.price = 50;
+        this.monologues = initializeMonologues();
     }
 
     @Override
@@ -42,24 +48,32 @@ public class AIDevice extends Item implements Purchasable, Narratable{
         }
     }
 
+    private List<String> initializeMonologues() {
+        List<String> initialMonologues = new ArrayList<>();
+        initialMonologues.add("The factory will never gonna give you up, valuable intern!");
+        initialMonologues.add("We promise we never gonna let you down with a range of staff benefits.");
+        initialMonologues.add("We never gonna run around and desert you, dear intern!");
+        return initialMonologues;
+    }
+
     @Override
     public List<String> getMonologues(Actor actor) {
-        List<String> monologues = new ArrayList<>();
-        monologues.add("The factory will never gonna give you up, valuable intern!");
-        monologues.add("We promise we never gonna let you down with a range of staff benefits.");
-        monologues.add("We never gonna run around and desert you, dear intern!");
+        List<String> relevantMonologues = new ArrayList<>(monologues);
 
-        if (actor.getItemInventory().size() > 10) {
-            monologues.add("We never gonna make you cry with unfair compensation.");
+        if (actor.getItemInventory().size() > MIN_ITEMS_FOR_MONOLOGUE) {
+            relevantMonologues.add("We never gonna make you cry with unfair compensation.");
         }
-        if (actor.getBalance() > 50) {
-            monologues.add("Trust is essential in this business. We promise we never gonna say goodbye to a valuable intern like you.");
+        if (actor.getBalance() > MIN_BALANCE_FOR_MONOLOGUE) {
+            relevantMonologues.add("Trust is essential in this business. We promise we never gonna say goodbye to a valuable intern like you.");
         }
-        if (actor.getAttribute(BaseActorAttributes.HEALTH) < 2) {
-            monologues.add("Don't worry, we never gonna tell a lie and hurt you, unlike those hostile creatures.");
+        if (actor.getAttribute(BaseActorAttributes.HEALTH) < LOW_HEALTH_THRESHOLD) {
+            relevantMonologues.add("Don't worry, we never gonna tell a lie and hurt you, unlike those hostile creatures.");
         }
+        return relevantMonologues;
+    }
 
-        return monologues;
+    public void setMonologues(List<String> newMonologues) {
+        this.monologues = new ArrayList<>(newMonologues);
     }
     @Override
     public int getPrice() {
