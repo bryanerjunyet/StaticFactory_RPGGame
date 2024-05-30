@@ -1,14 +1,15 @@
 package game.systeminterface;
 
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.FancyGroundFactory;
 import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.positions.World;
-import game.actors.hostiles.AlienBug;
-import game.actors.hostiles.SuspiciousAstronaut;
 import game.actors.player.Player;
 import game.grounds.*;
 import game.grounds.computer.Terminal;
@@ -32,6 +33,8 @@ import game.items.scraps.MetalSheet;
  * @author Er Jun Yet
  */
 public class Application {
+    private static Map<String, Location> terminalStations = new HashMap<>();
+
     /**
      * The main entry point of the game system and application.
      * @param args Command-line arguments (not used).
@@ -43,7 +46,7 @@ public class Application {
         FancyGroundFactory groundFactory = new FancyGroundFactory(new Dirt(),
                 new Wall(), new Floor(), new Puddle(), new YoungTree());
 
-        List<String> map = Arrays.asList(
+        GameMap polymorphiaMoon = createGameMap(groundFactory, Arrays.asList(
                 "...~~~~.........~~~...........",
                 "...~~~~.......................",
                 "...~~~..............t.........",
@@ -58,39 +61,50 @@ public class Application {
                 "......~.....~~~~~~~~.........~",
                 ".....~~~...~~~~~~~~~..........",
                 ".....~~~~~~~~~~~~~~~~........~",
-                ".....~~~~~~~~~~~~~~~~~~~....~~");
+                ".....~~~~~~~~~~~~~~~~~~~....~~"));
+        world.addGameMap(polymorphiaMoon);
 
+        GameMap staticFactory = createGameMap(groundFactory, Arrays.asList(
+                ".......",
+                ".#####.",
+                ".#___#.",
+                ".#___#.",
+                ".##_##.",
+                ".......",
+                ".......",
+                ".......",
+                ".......",
+                "......."));
+        world.addGameMap(staticFactory);
 
-        GameMap gameMap = new GameMap(groundFactory, map);
-        world.addGameMap(gameMap);
+        GameMap refactorioMoon = createGameMap(groundFactory, Arrays.asList(
+                "..........................~~~~",
+                "..........................~~~~",
+                "..........................~~~~",
+                "~..........................~..",
+                "~~...........#####............",
+                "~~~..........#___#............",
+                "~~~..........#___#.......t....",
+                "~~~..........##_##............",
+                "~~~..................~~.......",
+                "~~~~.........t......~~~~......",
+                "~~~~...............~~~~~......",
+                "..~................~~~~.......",
+                "......t.............~~........",
+                ".............~~...............",
+                "............~~~~.............."));
+        world.addGameMap(refactorioMoon);
+
+        setUpTerminalStations("Polymorphia Moon", polymorphiaMoon, 15, 5);
+        setUpTerminalStations("Static Factory", staticFactory, 3, 2);
+        setUpTerminalStations("Refactorio Moon", refactorioMoon, 15, 5);
 
         displayFancyMessage(FancyMessage.TITLE);
 
-        gameMap.at(6, 12).setGround(new Crater(new AstronautSpawner()));
-        gameMap.at(15, 12).setGround(new Crater(new BugSpawner()));
-        gameMap.at(22, 12).setGround(new Crater(new SpiderSpawner()));
-
-        gameMap.at(4,9).addActor(new AlienBug());
-        gameMap.at(4, 9).addItem(new MetalSheet());
-        gameMap.at(4, 9).addItem(new MetalSheet());
-        gameMap.at(4, 9).addItem(new MetalSheet());
-        gameMap.at(4, 9).addItem(new MetalSheet());
-        gameMap.at(4, 9).addItem(new LargeBolt());
-        gameMap.at(4, 9).addItem(new LargeBolt());
-        gameMap.at(4, 9).addItem(new LargeBolt());
-        gameMap.at(4, 9).addItem(new LargeFruit());
-
-        gameMap.at(4, 4).addItem(new MetalSheet());
-        gameMap.at(8, 4).addItem(new LargeBolt());
-        gameMap.at(14, 8).addItem(new MetalPipe());
-        gameMap.at(5,5).addItem(new JarOfPickles());
-        gameMap.at(14,9).addItem(new PotOfGold());
-
-
-        Player player = new Player("Intern", '@', 4);
-        world.addPlayer(player, gameMap.at(15, 6));
-
-        gameMap.at(15,5).setGround(new Terminal());
+        setUpGameMap1(polymorphiaMoon);
+        setUpGameMap2(staticFactory);
+        setUpGameMap3(refactorioMoon);
+        setUpPlayerOnMap(world, polymorphiaMoon);
 
         world.run();
         displayFancyMessage(FancyMessage.YOU_ARE_FIRED);
@@ -110,5 +124,73 @@ public class Application {
             }
         }
     }
+
+    /**
+     * Create a game map with the given ground factory and map.
+     * @param groundFactory The ground factory to be used.
+     * @param map The map to be used.
+     * @return The game map created.
+     */
+    public static GameMap createGameMap(FancyGroundFactory groundFactory, List<String> map) {
+        return new GameMap(groundFactory, map);
+    }
+
+    public static void setUpPlayerOnMap(World world, GameMap defaultMap) {
+        Player player = new Player("Player", '@', 4);
+        world.addPlayer(player, defaultMap.at(15, 6));
+    }
+
+    public static void setUpGameMap1(GameMap polymorphiaMoon) {
+        polymorphiaMoon.at(6, 12).setGround(new Crater(new AstronautSpawner()));
+        polymorphiaMoon.at(15, 12).setGround(new Crater(new BugSpawner()));
+        polymorphiaMoon.at(22, 12).setGround(new Crater(new SpiderSpawner()));
+
+        polymorphiaMoon.at(4, 9).addItem(new MetalSheet());
+        polymorphiaMoon.at(4, 9).addItem(new MetalSheet());
+        polymorphiaMoon.at(4, 9).addItem(new MetalSheet());
+        polymorphiaMoon.at(4, 9).addItem(new MetalSheet());
+        polymorphiaMoon.at(4, 9).addItem(new LargeBolt());
+        polymorphiaMoon.at(4, 9).addItem(new LargeBolt());
+        polymorphiaMoon.at(4, 9).addItem(new LargeBolt());
+        polymorphiaMoon.at(4, 9).addItem(new LargeFruit());
+
+        polymorphiaMoon.at(4, 4).addItem(new MetalSheet());
+        polymorphiaMoon.at(8, 4).addItem(new LargeBolt());
+        polymorphiaMoon.at(14, 8).addItem(new MetalPipe());
+        polymorphiaMoon.at(5,5).addItem(new JarOfPickles());
+        polymorphiaMoon.at(14,9).addItem(new PotOfGold());
+
+    }
+
+    public static void setUpGameMap2(GameMap staticFactory) {
+        staticFactory.at(5, 6).addItem(new PotOfGold());
+        staticFactory.at(5, 6).addItem(new PotOfGold());
+        staticFactory.at(5, 6).addItem(new PotOfGold());
+        staticFactory.at(5, 6).addItem(new PotOfGold());
+        staticFactory.at(5, 6).addItem(new PotOfGold());
+        staticFactory.at(5, 6).addItem(new PotOfGold());
+        staticFactory.at(5, 6).addItem(new PotOfGold());
+        staticFactory.at(5, 6).addItem(new PotOfGold());
+        staticFactory.at(5, 6).addItem(new PotOfGold());
+        staticFactory.at(5, 6).addItem(new PotOfGold());
+        staticFactory.at(5, 6).addItem(new PotOfGold());
+
+    }
+
+    public static void setUpGameMap3(GameMap refactorioMoon) {
+        refactorioMoon.at(6, 2).setGround(new Crater(new AstronautSpawner()));
+        refactorioMoon.at(15, 2).setGround(new Crater(new BugSpawner()));
+        refactorioMoon.at(22, 2).setGround(new Crater(new SpiderSpawner()));
+
+        refactorioMoon.at(4, 10).addItem(new MetalSheet());
+        refactorioMoon.at(9, 12).addItem(new MetalPipe());
+
+    }
+
+    private static void setUpTerminalStations(String terminalName, GameMap terminalStationGround, int x, int y) {
+        terminalStations.put(terminalName, terminalStationGround.at(x, y+1));
+        terminalStationGround.at(x, y).setGround(new Terminal(terminalStations));
+    }
+
 
 }
