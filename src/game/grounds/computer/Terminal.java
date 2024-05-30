@@ -6,6 +6,7 @@ import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
 import game.actions.BuyAction;
+import game.actions.TeleportAction;
 import game.items.scraps.Purchasable;
 import game.items.weapons.DragonSlayerSword;
 import game.items.foods.EnergyDrink;
@@ -14,21 +15,26 @@ import game.items.scraps.ToiletPaperRoll;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.Map.Entry;
 
 /**
  * A class that represents Terminal that allow player to purchase items .
  * Created by:
  * @author Chew Ken Yang and Ang Qiao Xin
  */
-public class Terminal extends Ground {
+public class Terminal extends Ground{
     private List<Purchasable> purchasableItems;
+    private Map<String, Location> terminalStations;
+
     /**
      * Constructor for the Terminal.
      * Initializes the terminal with purchasable items.
      */
-    public Terminal() {
+    public Terminal(Map<String, Location> terminalStations) {
         super('=');
         this.purchasableItems = setUpPurchasableItems();
+        this.terminalStations = terminalStations;
     }
 
     /**
@@ -36,7 +42,6 @@ public class Terminal extends Ground {
      *
      * @return a list of purchasable items
      */
-
     public List<Purchasable> setUpPurchasableItems() {
         List<Purchasable> purchasableItems = new ArrayList<>();
         purchasableItems.add(new EnergyDrink());
@@ -44,6 +49,21 @@ public class Terminal extends Ground {
         purchasableItems.add(new ToiletPaperRoll());
         return purchasableItems;
     }
+
+
+    public List<Entry<String, Location>> teleportLocation(Location currentLocation) {
+        List<Entry<String, Location>> teleportLocations = new ArrayList<>();
+        for (Entry<String, Location> terminalStation : terminalStations.entrySet()){
+            Location terminalLocation = terminalStation.getValue();
+            if (terminalLocation.map() != currentLocation.map()){
+                if (!terminalLocation.containsAnActor()){
+                    teleportLocations.add(terminalStation);
+                }
+            }
+        }
+        return teleportLocations;
+    }
+
 
     /**
      * Determines the actions that are allowable for an actor at the terminal location.
@@ -56,6 +76,12 @@ public class Terminal extends Ground {
     @Override
     public ActionList allowableActions(Actor actor, Location location, String direction) {
         ActionList actions = new ActionList();
+
+        List<Entry<String, Location>> teleportLocations = teleportLocation(location);
+        for (Entry<String, Location> teleportLocation : teleportLocations){
+            actions.add(new TeleportAction(teleportLocation));
+        }
+
         for (Exit exit : location.getExits()){
             Location destination= exit.getDestination();
             if (destination.containsAnActor()) {
