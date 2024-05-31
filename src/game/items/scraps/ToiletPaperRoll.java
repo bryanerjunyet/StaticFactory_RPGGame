@@ -12,7 +12,7 @@ import edu.monash.fit2099.engine.positions.GameMap;
  * @author Gan Ruiqi
  */
 
-public class ToiletPaperRoll extends Item implements Purchasable {
+public class ToiletPaperRoll extends Item implements Purchasable,Sellable {
     private final int price;
     private static final double dieChance = 0.5;
 
@@ -41,13 +41,16 @@ public class ToiletPaperRoll extends Item implements Purchasable {
         return price;
     }
 
+    @Override
+    public boolean buyProcess() {
+        return true;
+    }
+
     public int getSellPrice(){
         return (price-4);
     }
 
 
-
-    @Override
     public boolean sellProcess(Actor actor, GameMap map){
         if (Math.random() <= dieChance) {
             actor.unconscious(actor, map);
