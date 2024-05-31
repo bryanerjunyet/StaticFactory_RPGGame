@@ -7,6 +7,7 @@ import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
 import game.actions.BuyAction;
 import game.actions.TeleportAction;
+import game.items.Theseus;
 import game.items.scraps.Purchasable;
 import game.items.weapons.DragonSlayerSword;
 import game.items.foods.EnergyDrink;
@@ -23,7 +24,7 @@ import java.util.Map.Entry;
  * Created by:
  * @author Chew Ken Yang and Ang Qiao Xin
  */
-public class Terminal extends Ground{
+public class Terminal extends Ground implements Teleportation{
     private List<Purchasable> purchasableItems;
     private Map<String, Location> terminalStations;
 
@@ -47,10 +48,11 @@ public class Terminal extends Ground{
         purchasableItems.add(new EnergyDrink());
         purchasableItems.add(new DragonSlayerSword());
         purchasableItems.add(new ToiletPaperRoll());
+        purchasableItems.add(new Theseus());
         return purchasableItems;
     }
 
-
+    @Override
     public List<Entry<String, Location>> teleportLocation(Location currentLocation) {
         List<Entry<String, Location>> teleportLocations = new ArrayList<>();
         for (Entry<String, Location> terminalStation : terminalStations.entrySet()){
@@ -64,6 +66,10 @@ public class Terminal extends Ground{
         return teleportLocations;
     }
 
+    @Override
+    public String getTeleportDevice() {
+        return "Terminal";
+    }
 
     /**
      * Determines the actions that are allowable for an actor at the terminal location.
@@ -79,7 +85,7 @@ public class Terminal extends Ground{
 
         List<Entry<String, Location>> teleportLocations = teleportLocation(location);
         for (Entry<String, Location> teleportLocation : teleportLocations){
-            actions.add(new TeleportAction(teleportLocation));
+            actions.add(new TeleportAction(this, teleportLocation));
         }
 
         for (Exit exit : location.getExits()){
