@@ -10,13 +10,16 @@ import game.actions.CollectAction;
  * Created by:
  * @author Gan Ruiqi
  */
-public class PotOfGold extends Item {
+public class PotOfGold extends Item implements Purchasable {
 
+    private final int price;
+    private static final double sellChance = 0.25 ;
     /**
      * Constructor.
      */
     public PotOfGold() {
         super("Pot of Gold", '$', true);
+        this.price = 500;
     }
 
     /**
@@ -31,4 +34,13 @@ public class PotOfGold extends Item {
         actions.add(new CollectAction(this,10));
         return actions;
     }
+
+    @Override
+    public int getSellPrice() {
+        if (Math.random() <= sellChance) {
+            return 0;
+        }
+        return price;
+    }
+
 }
