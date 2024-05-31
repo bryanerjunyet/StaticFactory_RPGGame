@@ -16,6 +16,8 @@ import game.grounds.crater.AstronautSpawner;
 import game.grounds.crater.BugSpawner;
 import game.grounds.crater.Crater;
 import game.grounds.crater.SpiderSpawner;
+import game.grounds.trees.Sapling;
+import game.grounds.trees.Sprout;
 import game.grounds.trees.YoungTree;
 import game.items.foods.fruits.LargeFruit;
 import game.items.foods.JarOfPickles;
@@ -41,16 +43,16 @@ public class Application {
         World world = new World(new Display());
 
         FancyGroundFactory groundFactory = new FancyGroundFactory(new Dirt(),
-                new Wall(), new Floor(), new Puddle(), new YoungTree());
+                new Wall(), new Floor(), new Puddle(), new Sprout());
 
         List<String> map = Arrays.asList(
                 "...~~~~.........~~~...........",
                 "...~~~~.......................",
-                "...~~~..............t.........",
+                "...~~~..............,.........",
                 "..............................",
                 ".............#####............",
                 ".............#___#...........~",
-                "......t......#___#......t...~~",
+                "......,......#___#......,...~~",
                 ".............##_##.........~~~",
                 ".................~~........~~~",
                 "................~~~~.......~~~",
