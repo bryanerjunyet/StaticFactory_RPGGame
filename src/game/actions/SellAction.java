@@ -5,6 +5,7 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.items.scraps.Purchasable;
+import game.items.scraps.Sellable;
 
 /**
  * This action represents that the actor can sell things in the game.
@@ -15,15 +16,15 @@ import game.items.scraps.Purchasable;
  */
 public class SellAction extends Action {
 
-    private final Purchasable purchasable;
+    private final Sellable sellable;
     private final int price;
 
     /**
-     * @param purchasable the item to be sold
+     * @param sellable the item to be sold
      * @param price the price of the item
      */
-    public SellAction(Purchasable purchasable, int price) {
-        this.purchasable = purchasable;
+    public SellAction(Sellable sellable, int price) {
+        this.sellable = sellable;
         this.price = price;
     }
     /**
@@ -38,15 +39,15 @@ public class SellAction extends Action {
     @Override
     public String execute(Actor actor, GameMap map) {
         for (Item item : actor.getItemInventory()) {
-            if (item.toString().equals(purchasable.toString())) {
-                if(purchasable.sellProcess(actor, map)) {
+            if (item.toString().equals(sellable.toString())) {
+                if(sellable.sellProcess(actor, map)) {
                     actor.addBalance(price);
                     actor.removeItemFromInventory(item);
-                    return actor + " sells " + purchasable + " and earn " + price + " golds";
+                    return actor + " sells " + sellable + " and earn " + price + " golds";
                 }
             }
         }
-        return actor + " failed to sell " + purchasable;
+        return actor + " failed to sell " + sellable;
     }
 
     /**
@@ -56,7 +57,7 @@ public class SellAction extends Action {
      */
     @Override
     public String menuDescription(Actor actor) {
-        return actor + " sells " + purchasable;
+        return actor + " sells " + sellable;
     }
 }
 
