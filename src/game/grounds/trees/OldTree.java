@@ -14,7 +14,7 @@ public class OldTree extends Inheritree {
      * Constructor of mature Inheritree.
      */
     public OldTree() {
-        super('T', 5);
+        super('T', 14);
     }
 
     /**
