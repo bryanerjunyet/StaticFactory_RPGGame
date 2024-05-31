@@ -53,6 +53,11 @@ public class EnergyDrink extends Item implements Consumable, Purchasable {
         return price;
     }
 
+    @Override
+    public boolean buyProcess() {
+        return true;
+    }
+
 
     /**
      * Determines the actions that are allowable for the owner of the energy drink.
