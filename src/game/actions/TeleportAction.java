@@ -28,7 +28,7 @@ public class TeleportAction extends Action {
 
     @Override
     public String menuDescription(Actor actor) {
-        return "Teleport to " + teleportLocationName + " with " + teleportDevice;
+        return actor + " teleport to " + teleportLocationName + " with " + teleportDevice;
     }
 
 
