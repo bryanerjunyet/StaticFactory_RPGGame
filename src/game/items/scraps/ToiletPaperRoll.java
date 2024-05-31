@@ -2,15 +2,20 @@ package game.items.scraps;
 
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.items.Item;
+import edu.monash.fit2099.engine.positions.GameMap;
 
 /**
  * A class that represents a Toilet Paper Roll.
  * Created by:
  * @author Chew Ken Yang and Ang Qiao Xin
+ * Modified by:
+ * @author Gan Ruiqi
  */
 
 public class ToiletPaperRoll extends Item implements Purchasable {
-    private int price;
+    private final int price;
+    private static final double dieChance = 0.5;
+
 
     /**
      * Constructor for the ToiletPaperRoll class.
@@ -29,21 +34,29 @@ public class ToiletPaperRoll extends Item implements Purchasable {
      * @return the price of the toilet paper roll
      */
     @Override
-    public int getPrice(){
+    public int getBuyPrice(){
         if (Math.random() <= 0.75){
             return (price - 4);
         }
         return price;
     }
 
+    public int getSellPrice(){
+        return (price-4);
+    }
 
-    /**
-     * Processes the payment for the toilet paper roll.
-     *
-     * @return true if the payment process is successful, false otherwise
-     */
+
+
     @Override
-    public boolean paymentProcess(){
+    public boolean sellProcess(Actor actor, GameMap map){
+        if (Math.random() <= dieChance) {
+            actor.unconscious(actor, map);
+            return false;
+        }
         return true;
     }
+
+
+
+
 }
