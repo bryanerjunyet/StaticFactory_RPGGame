@@ -40,7 +40,7 @@ public class BuyAction extends Action {
         String result = "";
         if (actor.getBalance() >= price) {
             actor.deductBalance(price);
-            if (purchasable.paymentProcess()) {
+            if (purchasable.buyProcess()) {
                 actor.addItemToInventory((Item) purchasable);
                 result = purchasable.purchase(actor) + " at the price of " + price + " gold";
             } else {
