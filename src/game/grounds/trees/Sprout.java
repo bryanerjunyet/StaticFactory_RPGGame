@@ -1,0 +1,33 @@
+package game.grounds.trees;
+
+import edu.monash.fit2099.engine.positions.Location;
+import game.items.foods.fruits.SmallFruit;
+
+/**
+ * A class that represents a young Inheritree.
+ * Edited by:
+ * @author Er Jun Yet
+ */
+public class Sprout extends Inheritree {
+    /**
+     * Constructor of young Inheritree.
+     */
+    public Sprout() {
+        super(',', 0);
+    }
+
+    /**
+     * The young Inheritree experience the passage of time by dropping small fruits occasionally.
+     * @param location The location of the young Inheritree.
+     */
+    @Override
+    public void tick(Location location) {
+        if (age == 3) {
+            Sapling sapling = new Sapling();
+            location.setGround(sapling);
+            sapling.tick(location);
+        } else {
+            age++;
+        }
+    }
+}
