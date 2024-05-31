@@ -24,7 +24,7 @@ import java.util.Map.Entry;
  * Created by:
  * @author Chew Ken Yang and Ang Qiao Xin
  */
-public class Terminal extends Ground implements Teleportation{
+public class Terminal extends Ground implements Teleportation, Business {
     private List<Purchasable> purchasableItems;
     private Map<String, Location> terminalStations;
 
@@ -34,7 +34,7 @@ public class Terminal extends Ground implements Teleportation{
      */
     public Terminal(Map<String, Location> terminalStations) {
         super('=');
-        this.purchasableItems = setUpPurchasableItems();
+        this.purchasableItems = setUpBusinessItems();
         this.terminalStations = terminalStations;
     }
 
@@ -43,7 +43,7 @@ public class Terminal extends Ground implements Teleportation{
      *
      * @return a list of purchasable items
      */
-    public List<Purchasable> setUpPurchasableItems() {
+    public List<Purchasable> setUpBusinessItems() {
         List<Purchasable> purchasableItems = new ArrayList<>();
         purchasableItems.add(new EnergyDrink());
         purchasableItems.add(new DragonSlayerSword());
