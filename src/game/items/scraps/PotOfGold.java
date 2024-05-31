@@ -36,6 +36,12 @@ public class PotOfGold extends Item implements Sellable {
         return actions;
     }
 
+    /**
+     * Gets the sell price of the PotOfGold
+     * In this case, 25% of the time it will be sold for 0 gold
+     *
+     * @return the price of the PotOfGold
+     */
     @Override
     public int getSellPrice() {
         if (Math.random() <= sellChance) {
@@ -44,6 +50,14 @@ public class PotOfGold extends Item implements Sellable {
         return price;
     }
 
+    /**
+     * Process of selling the PotOfGold
+     * In this case, the sell process always succeeds
+     *
+     * @param actor the actor who sells the item
+     * @param map the current game map
+     * @return true indicating the sell process is successful
+     */
     @Override
     public boolean sellProcess(Actor actor, GameMap map) {
         return true;

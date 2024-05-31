@@ -15,7 +15,7 @@ import edu.monash.fit2099.engine.positions.GameMap;
 public class ToiletPaperRoll extends Item implements Purchasable,Sellable {
     private final int price;
     private static final double dieChance = 0.5;
-
+    private static final double buyChance = 0.75;
 
     /**
      * Constructor for the ToiletPaperRoll class.
@@ -35,22 +35,39 @@ public class ToiletPaperRoll extends Item implements Purchasable,Sellable {
      */
     @Override
     public int getBuyPrice(){
-        if (Math.random() <= 0.75){
+        if (Math.random() <= buyChance){
             return (price - 4);
         }
         return price;
     }
 
+    /**
+     * Processes the payment for the ToiletPaperRoll
+     *
+     * @return true if the payment process is successful, false otherwise
+     */
     @Override
     public boolean buyProcess() {
         return true;
     }
 
+    /**
+     * Gets the sell price of the ToiletPaperRoll
+     *
+     * @return the price of the ToiletPaperRoll
+     */
     public int getSellPrice(){
         return (price-4);
     }
 
-
+    /**
+     * Process of selling the ToiletPaperRoll
+     * In this case, there is 50% chance the actor will die while trying to sell the ToiletPaperRoll
+     *
+     * @param actor the actor who sells the item
+     * @param map the current game map
+     * @return true indicating the sell process is successful
+     */
     public boolean sellProcess(Actor actor, GameMap map){
         if (Math.random() <= dieChance) {
             actor.unconscious(actor, map);

@@ -18,18 +18,26 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Class
+ * Class representing a Humanoid Figure as an actor in the game.
  * Created by:
  * @author Gan Ruiqi
  */
 public class HumanoidFigure extends Actor {
     private final List<Sellable> sellableItems;
 
+    /**
+     * Constructor to initialize the Humanoid Figure with a name, display character, and list of sellable items.
+     */
     public HumanoidFigure() {
         super("Humanoid Figure", 'H', 0);
         this.sellableItems = setUpSellableItems();
     }
 
+    /**
+     * Sets up the list of items that can be sold by this Humanoid Figure.
+     *
+     * @return List of sellable items.
+     */
     public List<Sellable> setUpSellableItems() {
         List<Sellable> purchasableItems = new ArrayList<>();
         purchasableItems.add(new LargeBolt());
@@ -42,6 +50,14 @@ public class HumanoidFigure extends Actor {
         return purchasableItems;
     }
 
+    /**
+     * Defines the action that the Humanoid Figure will perform on each turn, which is doing nothing.
+     *
+     * @param actions    collection of possible Actions for this Actor
+     * @param lastAction The Action this Actor took last turn. Can do interesting things in conjunction with Action.getNextAction()
+     * @param map        the map containing the Actor
+     * @param display    the I/O object to which messages may be written
+     */
     @Override
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
         return new DoNothingAction();
@@ -49,7 +65,7 @@ public class HumanoidFigure extends Actor {
 
     /**
      * Returns a new collection of the Actions that the otherActor can do to the current Actor.
-     * @param otherActor the Actor that might be performing attack
+     * @param otherActor the Actor that might be performing Selling action
      * @param direction  String representing the direction of the other Actor
      * @param map        current GameMap
      * @return A collection of Actions.

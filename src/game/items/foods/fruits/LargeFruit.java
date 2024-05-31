@@ -25,11 +25,24 @@ public class LargeFruit extends Fruit implements Sellable {
         this.price = 30;
     }
 
+    /**
+     * Gets the sell price of the LargeFruit
+     *
+     * @return the price of the LargeFruit
+     */
     @Override
     public int getSellPrice() {
         return price;
     }
 
+    /**
+     * Process of selling the LargeFruit
+     * In this case, the sell process always succeeds.
+     *
+     * @param actor the actor who sells the item
+     * @param map the current game map
+     * @return true indicating the sell process is successful
+     */
     @Override
     public boolean sellProcess(Actor actor, GameMap map) {
         return true;

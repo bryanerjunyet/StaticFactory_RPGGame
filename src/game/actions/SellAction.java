@@ -51,7 +51,7 @@ public class SellAction extends Action {
     }
 
     /**
-     * Describe the BuyAction that has performed.
+     * Describe the SellAction that has performed.
      * @param actor The actor performing the purchase.
      * @return the description of the purchase is done to be displayed on the menu.
      */

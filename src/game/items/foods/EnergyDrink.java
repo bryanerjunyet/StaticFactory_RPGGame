@@ -4,7 +4,6 @@ import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.items.Item;
 import game.actions.HealAction;
-import game.items.foods.Consumable;
 import game.items.scraps.Purchasable;
 
 /**
@@ -14,8 +13,9 @@ import game.items.scraps.Purchasable;
  */
 
 public class EnergyDrink extends Item implements Consumable, Purchasable {
-    private int price;
-    private int hitPoints;
+    private final int price;
+    private final int hitPoints;
+    private final static double buyChance = 0.2;
 
     /**
      * Constructor for the EnergyDrink class.
@@ -47,7 +47,7 @@ public class EnergyDrink extends Item implements Consumable, Purchasable {
      */
     @Override
     public int getBuyPrice(){
-        if (Math.random() <= 0.2){
+        if (Math.random() <= buyChance){
             return price * 2;
         }
         return price;

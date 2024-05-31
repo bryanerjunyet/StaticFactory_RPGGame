@@ -32,6 +32,7 @@ import game.items.scraps.MetalSheet;
  * @author Adrian Kristanto
  * Modified by:
  * @author Er Jun Yet
+ * @author Gan Ruiqi
  */
 public class Application {
     private static Map<String, Location> terminalStations = new HashMap<>();

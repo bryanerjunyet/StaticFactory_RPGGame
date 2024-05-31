@@ -57,6 +57,12 @@ public class JarOfPickles extends Item implements Consumable, Sellable {
         return actions;
     }
 
+    /**
+     * Gets the sell price of the JarOfPickles
+     * In this case, there will be a 25% chance that JarOfPickles is 50 golds
+     *
+     * @return the price of the JarOfPickles
+     */
     @Override
     public int getSellPrice() {
         if (Math.random() <= sellChance) {
@@ -65,6 +71,14 @@ public class JarOfPickles extends Item implements Consumable, Sellable {
         return price;
     }
 
+    /**
+     * Process of selling the JarOfPickles
+     * In this case, the sell process always succeeds.
+     *
+     * @param actor the actor who sells the item
+     * @param map the current game map
+     * @return true indicating the sell process is successful
+     */
     @Override
     public boolean sellProcess(Actor actor, GameMap map) {
         return true;

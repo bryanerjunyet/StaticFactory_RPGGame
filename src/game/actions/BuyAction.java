@@ -12,11 +12,13 @@ import game.items.scraps.Purchasable;
  * the purchased item to the actor's inventory.
  * Created by:
  * @author Chew Ken Yang and Ang Qiao Xin.
+ * Modified by:
+ * @author Gan Ruiqi
  */
 public class BuyAction extends Action {
 
-    private Purchasable purchasable;
-    private int price;
+    private final Purchasable purchasable;
+    private final int price;
 
     /**
      * @param purchasable the item to be purchased
@@ -37,16 +39,14 @@ public class BuyAction extends Action {
      */
     @Override
     public String execute(Actor actor, GameMap map) {
-        String result = "";
         if (actor.getBalance() >= price) {
             actor.deductBalance(price);
             if (purchasable.buyProcess()) {
                 actor.addItemToInventory((Item) purchasable);
-                result = purchasable.purchase(actor) + " at the price of " + price + " gold";
+                return actor + " purchases " + purchasable + " at the price of " + price + " gold";
             } else {
-                result = purchasable.purchase(actor) + " but it has disappear with " + price + " gold";
+                return actor + " purchases " + purchasable + " but it has disappear with " + price + " gold";
             }
-            return result;
         }
         return actor + " needs "+ (price-actor.getBalance()) + " gold more to purchases "+ purchasable;
     }
@@ -58,7 +58,7 @@ public class BuyAction extends Action {
      */
     @Override
     public String menuDescription(Actor actor) {
-        return purchasable.purchase(actor);
+        return actor + " purchases " + purchasable;
     }
 }
 

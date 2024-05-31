@@ -42,11 +42,24 @@ public class MetalPipe extends WeaponItem implements Sellable {
         return actions;
     }
 
+    /**
+     * Gets the sell price of the MetalPipe
+     *
+     * @return the price of the MetalPipe
+     */
     @Override
     public int getSellPrice() {
         return price;
     }
 
+    /**
+     * Process of selling the MetalPipe
+     * In this case, the sell process always succeeds
+     *
+     * @param actor the actor who sells the item
+     * @param map the current game map
+     * @return true indicating the sell process is successful
+     */
     @Override
     public boolean sellProcess(Actor actor, GameMap map) {
         return true;

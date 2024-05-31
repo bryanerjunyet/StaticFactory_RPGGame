@@ -12,11 +12,14 @@ import game.status.Status;
  * A class that represents a Dragon Slayer Sword.
  * Created by:
  * @author Chew Ken Yang and Ang Qiao Xin
+ * Modified by:
+ * @author Gan Ruiqi
  */
 
 public class DragonSlayerSword extends WeaponItem implements Purchasable {
 
-    private int price;
+    private final int price;
+    private static final double buyChance = 0.5;
 
     /**
      * Constructor for the DragonSlayerSword class.
@@ -27,15 +30,6 @@ public class DragonSlayerSword extends WeaponItem implements Purchasable {
         super("Dragon Slayer Sword" , 'x' ,50 , "slashes",75);
         this.price = 100;
     }
-
-//    /**
-//     * Get the hit points of the dragon slayer sword.
-//     *
-//     * @return the hit points of the dragon slayer sword
-//     */
-//    public int getHitPoints(){
-//        return hitPoints;
-//    }
 
     /**
      * Get the price of the dragon slayer sword.
@@ -55,7 +49,7 @@ public class DragonSlayerSword extends WeaponItem implements Purchasable {
      */
     @Override
     public boolean buyProcess(){
-        if (Math.random() <= 0.5){
+        if (Math.random() <= buyChance){
             return false;
         }
         return true;

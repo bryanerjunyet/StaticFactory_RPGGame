@@ -18,17 +18,6 @@ public interface Purchasable {
      */
     int getBuyPrice();
 
-
-    /**
-     * Handles the purchase of the item by the specified actor.
-     *
-     * @param actor the actor purchasing the item
-     * @return a message indicating the outcome of the purchase
-     */
-    default String purchase(Actor actor){
-        return actor + " purchases " + this;
-    };
-
     /**
      * Processes the payment for the item.
      *
