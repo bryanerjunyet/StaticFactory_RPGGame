@@ -1,6 +1,7 @@
 package game.items.scraps;
 
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.positions.GameMap;
 
 /**
  * An interface representing items that can be purchased in the game.
@@ -15,7 +16,13 @@ public interface Purchasable {
      *
      * @return the price of the item
      */
-    int getPrice();
+    default int getBuyPrice() {
+        return 0;
+    }
+
+    default int getSellPrice() {
+        return 0;
+    }
 
     /**
      * Handles the purchase of the item by the specified actor.
@@ -32,5 +39,13 @@ public interface Purchasable {
      *
      * @return true if the payment process is successful, false otherwise
      */
-    boolean paymentProcess();
+    default boolean buyProcess(){
+        return true;
+    };
+
+    default boolean sellProcess(Actor actor, GameMap map){
+        return true;
+    }
+
+
 }
