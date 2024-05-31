@@ -5,6 +5,7 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.items.Item;
 import game.actions.HealAction;
 import game.actions.HurtAction;
+import game.items.scraps.Purchasable;
 
 import java.util.Random;
 
@@ -13,8 +14,11 @@ import java.util.Random;
  * Created by:
  * @author Gan Ruiqi
  */
-public class JarOfPickles extends Item implements Consumable {
-    private int hitPoints;
+public class JarOfPickles extends Item implements Consumable, Purchasable {
+    private final int hitPoints;
+    private final int price;
+    private static final double expireChance = 0.5;
+    private static final double sellChance = 0.5;
 
     /**
      * Constructor.
@@ -22,6 +26,7 @@ public class JarOfPickles extends Item implements Consumable {
     public JarOfPickles() {
         super("Jar Of Pickles", 'n', true);
         this.hitPoints = 1;
+        this.price = 25;
     }
 
     /**
@@ -43,12 +48,21 @@ public class JarOfPickles extends Item implements Consumable {
     @Override
     public ActionList allowableActions(Actor owner) {
         ActionList actions = new ActionList();
-        if (Math.random() <= 0.5) {
-            actions.add(new HealAction(this));
+        if (Math.random() <= expireChance) {
+            actions.add(new HurtAction(this));
         }
         else  {
-            actions.add(new HurtAction(this));
+            actions.add(new HealAction(this));
         }
         return actions;
     }
+
+    @Override
+    public int getSellPrice() {
+        if (Math.random() <= sellChance) {
+            return price * 2;
+        }
+        return price;
+    }
+
 }
