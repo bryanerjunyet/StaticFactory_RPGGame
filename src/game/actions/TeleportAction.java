@@ -23,7 +23,8 @@ public class TeleportAction extends Action {
     @Override
     public String execute(Actor actor, GameMap map) {
         MoveActorAction teleport = new MoveActorAction(teleportLocation, "to " + teleportLocationName + " with " + teleportDevice);
-        return teleport.execute(actor, map);
+        String teleported = teleport.execute(actor, map);
+        return teleported;
     }
 
     @Override
