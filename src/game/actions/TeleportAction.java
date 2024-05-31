@@ -7,26 +7,28 @@ import edu.monash.fit2099.engine.actions.MoveActorAction;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
+import game.grounds.computer.Teleportation;
 
 public class TeleportAction extends Action {
-    private String terminalName;
-    private Location terminalLocation;
+    private String teleportDevice;
+    private String teleportLocationName;
+    private Location teleportLocation;
 
-
-    public TeleportAction(Entry<String, Location> newTerminalStation) {
-        this.terminalName = newTerminalStation.getKey();
-        this.terminalLocation = newTerminalStation.getValue();
+    public TeleportAction(Teleportation teleportation, Entry<String, Location> teleportLocation) {
+        this.teleportDevice = teleportation.getTeleportDevice();
+        this.teleportLocationName = teleportLocation.getKey();
+        this.teleportLocation = teleportLocation.getValue();
     }
 
     @Override
     public String execute(Actor actor, GameMap map) {
-        MoveActorAction teleport = new MoveActorAction(terminalLocation, "to " + terminalName);
+        MoveActorAction teleport = new MoveActorAction(teleportLocation, "to " + teleportLocationName + " with " + teleportDevice);
         return teleport.execute(actor, map);
     }
 
     @Override
     public String menuDescription(Actor actor) {
-        return "Teleport to " + terminalName;
+        return "Teleport to " + teleportLocationName + " with " + teleportDevice;
     }
 
 
