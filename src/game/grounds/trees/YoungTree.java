@@ -13,7 +13,7 @@ public class YoungTree extends Inheritree {
      * Constructor of young Inheritree.
      */
     public YoungTree() {
-        super('t', 0);
+        super('y', 9);
     }
 
     /**
@@ -22,12 +22,11 @@ public class YoungTree extends Inheritree {
      */
     @Override
     public void tick(Location location) {
-        if (age == 5) {
+        if (age == 14) {
             OldTree oldTree = new OldTree();
             location.setGround(oldTree);
             oldTree.tick(location);
         } else {
-            dropFruit(location, new SmallFruit(), 0.3);
             age++;
         }
     }
