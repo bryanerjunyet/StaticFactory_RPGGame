@@ -17,7 +17,6 @@ import game.status.Status;
 public class DragonSlayerSword extends WeaponItem implements Purchasable {
 
     private int price;
-    private int hitPoints;
 
     /**
      * Constructor for the DragonSlayerSword class.
@@ -27,17 +26,16 @@ public class DragonSlayerSword extends WeaponItem implements Purchasable {
     public DragonSlayerSword() {
         super("Dragon Slayer Sword" , 'x' ,50 , "slashes",75);
         this.price = 100;
-        this.hitPoints = 1;
     }
 
-    /**
-     * Get the hit points of the dragon slayer sword.
-     *
-     * @return the hit points of the dragon slayer sword
-     */
-    public int getHitPoints(){
-        return hitPoints;
-    }
+//    /**
+//     * Get the hit points of the dragon slayer sword.
+//     *
+//     * @return the hit points of the dragon slayer sword
+//     */
+//    public int getHitPoints(){
+//        return hitPoints;
+//    }
 
     /**
      * Get the price of the dragon slayer sword.
@@ -45,7 +43,7 @@ public class DragonSlayerSword extends WeaponItem implements Purchasable {
      * @return the price of the dragon slayer sword
      */
     @Override
-    public int getPrice(){
+    public int getBuyPrice(){
         return price;
     }
 
@@ -56,7 +54,7 @@ public class DragonSlayerSword extends WeaponItem implements Purchasable {
      * @return true if the payment process is successful, false otherwise
      */
     @Override
-    public boolean paymentProcess(){
+    public boolean buyProcess(){
         if (Math.random() <= 0.5){
             return false;
         }

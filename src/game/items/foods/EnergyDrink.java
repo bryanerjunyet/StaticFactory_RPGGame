@@ -46,22 +46,13 @@ public class EnergyDrink extends Item implements Consumable, Purchasable {
      * @return the price of the energy drink
      */
     @Override
-    public int getPrice(){
+    public int getBuyPrice(){
         if (Math.random() <= 0.2){
             return price * 2;
         }
         return price;
     }
 
-    /**
-     * Processes the payment for the energy drink.
-     *
-     * @return true if the payment process is successful, false otherwise
-     */
-    @Override
-    public boolean paymentProcess(){
-        return true;
-    }
 
     /**
      * Determines the actions that are allowable for the owner of the energy drink.
