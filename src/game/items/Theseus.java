@@ -47,12 +47,12 @@ public class Theseus extends Item implements Purchasable, Teleportation{
     }
 
     @Override
-    public int getPrice() {
+    public int getBuyPrice() {
         return PRICE;
     }
 
     @Override
-    public boolean paymentProcess() {
+    public boolean buyProcess() {
         return true;
     }
 
