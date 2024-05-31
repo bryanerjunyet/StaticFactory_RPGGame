@@ -4,7 +4,6 @@ import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actions.DoNothingAction;
 import edu.monash.fit2099.engine.actors.Actor;
-import edu.monash.fit2099.engine.actors.Behaviour;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
@@ -17,7 +16,6 @@ import game.status.Status;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.TreeMap;
 
 /**
  * Class
@@ -25,15 +23,15 @@ import java.util.TreeMap;
  * @author Gan Ruiqi
  */
 public class HumanoidFigure extends Actor {
-    private final List<Purchasable> purchasableItems;
+    private final List<Sellable> sellableItems;
 
     public HumanoidFigure() {
         super("Humanoid Figure", 'H', 0);
-        this.purchasableItems = setUpPurchasableItems();
+        this.sellableItems = setUpSellableItems();
     }
 
-    public List<Purchasable> setUpPurchasableItems() {
-        List<Purchasable> purchasableItems = new ArrayList<>();
+    public List<Sellable> setUpSellableItems() {
+        List<Sellable> purchasableItems = new ArrayList<>();
         purchasableItems.add(new LargeBolt());
         purchasableItems.add(new MetalSheet());
         purchasableItems.add(new LargeFruit());
@@ -60,9 +58,9 @@ public class HumanoidFigure extends Actor {
         ActionList actions = new ActionList();
         if (otherActor.hasCapability(Status.HOSTILE_TO_ENEMY)) {
             for (Item item : otherActor.getItemInventory()) {
-                for (Purchasable purchasableItem : purchasableItems) {
-                    if (purchasableItem.toString().equals(item.toString())) {
-                        actions.add(new SellAction(purchasableItem, purchasableItem.getSellPrice()));
+                for (Sellable sellableItem : sellableItems) {
+                    if (sellableItem.toString().equals(item.toString())) {
+                        actions.add(new SellAction(sellableItem, sellableItem.getSellPrice()));
                     }
                 }
             }
