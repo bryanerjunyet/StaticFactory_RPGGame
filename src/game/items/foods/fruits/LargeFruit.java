@@ -1,6 +1,9 @@
 package game.items.foods.fruits;
 
+import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.positions.GameMap;
 import game.items.scraps.Purchasable;
+import game.items.scraps.Sellable;
 
 /**
  * A class that represents a large Fruit.
@@ -10,7 +13,7 @@ import game.items.scraps.Purchasable;
  * @author Gan Ruiqi
  *
  */
-public class LargeFruit extends Fruit implements Purchasable {
+public class LargeFruit extends Fruit implements Sellable {
 
     private final int price;
 
@@ -22,8 +25,14 @@ public class LargeFruit extends Fruit implements Purchasable {
         this.price = 30;
     }
 
+    @Override
     public int getSellPrice() {
         return price;
+    }
+
+    @Override
+    public boolean sellProcess(Actor actor, GameMap map) {
+        return true;
     }
 }
 

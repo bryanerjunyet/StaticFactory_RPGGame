@@ -3,18 +3,18 @@ package game.items.foods;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.items.Item;
+import edu.monash.fit2099.engine.positions.GameMap;
 import game.actions.HealAction;
 import game.actions.HurtAction;
-import game.items.scraps.Purchasable;
+import game.items.scraps.Sellable;
 
-import java.util.Random;
 
 /**
  * A class that represents the jar of pickles.
  * Created by:
  * @author Gan Ruiqi
  */
-public class JarOfPickles extends Item implements Consumable, Purchasable {
+public class JarOfPickles extends Item implements Consumable, Sellable {
     private final int hitPoints;
     private final int price;
     private static final double expireChance = 0.5;
@@ -63,6 +63,11 @@ public class JarOfPickles extends Item implements Consumable, Purchasable {
             return price * 2;
         }
         return price;
+    }
+
+    @Override
+    public boolean sellProcess(Actor actor, GameMap map) {
+        return true;
     }
 
 }

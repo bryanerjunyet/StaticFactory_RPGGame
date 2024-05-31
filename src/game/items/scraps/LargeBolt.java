@@ -1,6 +1,8 @@
 package game.items.scraps;
 
+import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.items.Item;
+import edu.monash.fit2099.engine.positions.GameMap;
 
 /**
  * A class that represents a large bolt.
@@ -9,7 +11,7 @@ import edu.monash.fit2099.engine.items.Item;
  * Modified by:
  * @author Gan Ruiqi
  */
-public class LargeBolt extends Item implements Purchasable {
+public class LargeBolt extends Item implements Sellable {
 
     private final int price;
     /**
@@ -22,5 +24,10 @@ public class LargeBolt extends Item implements Purchasable {
 
     public int getSellPrice(){
         return price;
+    }
+
+    @Override
+    public boolean sellProcess(Actor actor, GameMap map) {
+        return true;
     }
 }

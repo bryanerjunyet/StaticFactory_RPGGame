@@ -3,6 +3,7 @@ package game.items.scraps;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.items.Item;
+import edu.monash.fit2099.engine.positions.GameMap;
 import game.actions.CollectAction;
 
 /**
@@ -10,7 +11,7 @@ import game.actions.CollectAction;
  * Created by:
  * @author Gan Ruiqi
  */
-public class PotOfGold extends Item implements Purchasable {
+public class PotOfGold extends Item implements Sellable {
 
     private final int price;
     private static final double sellChance = 0.25 ;
@@ -41,6 +42,11 @@ public class PotOfGold extends Item implements Purchasable {
             return 0;
         }
         return price;
+    }
+
+    @Override
+    public boolean sellProcess(Actor actor, GameMap map) {
+        return true;
     }
 
 }

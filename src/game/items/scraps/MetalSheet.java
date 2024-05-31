@@ -1,6 +1,8 @@
 package game.items.scraps;
 
+import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.items.Item;
+import edu.monash.fit2099.engine.positions.GameMap;
 
 /**
  * A class that represents a metal sheet.
@@ -9,7 +11,7 @@ import edu.monash.fit2099.engine.items.Item;
  * Modified by:
  * @author Gan Ruiqi
  */
-public class MetalSheet extends Item implements Purchasable {
+public class MetalSheet extends Item implements Sellable {
     private final int price;
     private static final double sellChance = 0.6;
     /**
@@ -27,6 +29,11 @@ public class MetalSheet extends Item implements Purchasable {
             return (price/2);
         }
         return price;
+    }
+
+    @Override
+    public boolean sellProcess(Actor actor, GameMap map) {
+        return true;
     }
 
 }

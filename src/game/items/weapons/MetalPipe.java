@@ -2,9 +2,11 @@ package game.items.weapons;
 
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.weapons.WeaponItem;
 import game.items.scraps.Purchasable;
+import game.items.scraps.Sellable;
 import game.status.Status;
 import game.actions.AttackAction;
 
@@ -15,7 +17,7 @@ import game.actions.AttackAction;
  * Modified by:
  * @author Gan Ruiqi
  */
-public class MetalPipe extends WeaponItem implements Purchasable {
+public class MetalPipe extends WeaponItem implements Sellable {
     private final int price;
     /**
      * Constructor of MetalPipe.
@@ -43,5 +45,10 @@ public class MetalPipe extends WeaponItem implements Purchasable {
     @Override
     public int getSellPrice() {
         return price;
+    }
+
+    @Override
+    public boolean sellProcess(Actor actor, GameMap map) {
+        return true;
     }
 }
