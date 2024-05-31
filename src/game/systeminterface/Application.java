@@ -9,6 +9,7 @@ import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.World;
 import game.actors.hostiles.AlienBug;
 import game.actors.hostiles.SuspiciousAstronaut;
+import game.actors.HumanoidFigure;
 import game.actors.player.Player;
 import game.grounds.*;
 import game.grounds.computer.Terminal;
@@ -69,6 +70,7 @@ public class Application {
         gameMap.at(6, 12).setGround(new Crater(new AstronautSpawner()));
         gameMap.at(15, 12).setGround(new Crater(new BugSpawner()));
         gameMap.at(22, 12).setGround(new Crater(new SpiderSpawner()));
+        gameMap.at(16,9).addActor(new HumanoidFigure());
 
         gameMap.at(4,9).addActor(new AlienBug());
         gameMap.at(4, 9).addItem(new MetalSheet());
@@ -89,6 +91,7 @@ public class Application {
 
         Player player = new Player("Intern", '@', 4);
         world.addPlayer(player, gameMap.at(15, 6));
+        player.addBalance(1000000);
 
         gameMap.at(15,5).setGround(new Terminal());
 
