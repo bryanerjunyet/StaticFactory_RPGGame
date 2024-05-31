@@ -10,6 +10,7 @@ import edu.monash.fit2099.engine.positions.FancyGroundFactory;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.positions.World;
+import game.actors.HumanoidFigure;
 import game.actors.player.Player;
 import game.grounds.*;
 import game.grounds.computer.Terminal;
@@ -138,6 +139,7 @@ public class Application {
     public static void setUpPlayerOnMap(World world, GameMap defaultMap) {
         Player player = new Player("Player", '@', 4);
         world.addPlayer(player, defaultMap.at(15, 6));
+        player.addBalance(10000);
     }
 
     public static void setUpGameMap1(GameMap polymorphiaMoon) {
@@ -173,7 +175,8 @@ public class Application {
         staticFactory.at(5, 6).addItem(new PotOfGold());
         staticFactory.at(5, 6).addItem(new PotOfGold());
         staticFactory.at(5, 6).addItem(new PotOfGold());
-        staticFactory.at(5, 6).addItem(new PotOfGold());
+        staticFactory.at(3, 9).addActor(new HumanoidFigure());
+
 
     }
 
