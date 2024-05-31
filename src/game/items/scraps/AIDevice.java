@@ -59,14 +59,17 @@ public class AIDevice extends Item implements Purchasable, Narratable{
     @Override
     public List<String> getMonologues(Actor actor) {
         List<String> relevantMonologues = new ArrayList<>(monologues);
+        int numItems = actor.getItemInventory().size();
+        int actorBalance = actor.getBalance();
+        int actorHealth = actor.getAttribute(BaseActorAttributes.HEALTH);
 
-        if (actor.getItemInventory().size() > MIN_ITEMS_FOR_MONOLOGUE) {
+        if (numItems > MIN_ITEMS_FOR_MONOLOGUE) {
             relevantMonologues.add("We never gonna make you cry with unfair compensation.");
         }
-        if (actor.getBalance() > MIN_BALANCE_FOR_MONOLOGUE) {
+        if (actorBalance > MIN_BALANCE_FOR_MONOLOGUE) {
             relevantMonologues.add("Trust is essential in this business. We promise we never gonna say goodbye to a valuable intern like you.");
         }
-        if (actor.getAttribute(BaseActorAttributes.HEALTH) < LOW_HEALTH_THRESHOLD) {
+        if (actorHealth < LOW_HEALTH_THRESHOLD) {
             relevantMonologues.add("Don't worry, we never gonna tell a lie and hurt you, unlike those hostile creatures.");
         }
         return relevantMonologues;
