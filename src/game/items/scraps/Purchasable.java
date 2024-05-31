@@ -16,13 +16,8 @@ public interface Purchasable {
      *
      * @return the price of the item
      */
-    default int getBuyPrice() {
-        return 0;
-    }
+    int getBuyPrice();
 
-    default int getSellPrice() {
-        return 0;
-    }
 
     /**
      * Handles the purchase of the item by the specified actor.
@@ -39,13 +34,7 @@ public interface Purchasable {
      *
      * @return true if the payment process is successful, false otherwise
      */
-    default boolean buyProcess(){
-        return true;
-    };
-
-    default boolean sellProcess(Actor actor, GameMap map){
-        return true;
-    }
+    boolean buyProcess();
 
 
 }
