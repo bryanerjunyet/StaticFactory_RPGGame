@@ -43,7 +43,7 @@ public class Theseus extends Item implements Purchasable, Teleportation{
 
     @Override
     public String getTeleportDevice() {
-        return "Theseus";
+        return this.toString();
     }
 
     @Override
