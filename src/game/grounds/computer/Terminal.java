@@ -6,7 +6,7 @@ import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
 import game.actions.BuyAction;
-import game.items.scraps.AIDevice;
+import game.items.devices.AIDevice;
 import game.items.scraps.Purchasable;
 import game.items.weapons.DragonSlayerSword;
 import game.items.foods.EnergyDrink;

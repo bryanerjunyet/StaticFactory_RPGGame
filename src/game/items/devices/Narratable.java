@@ -1,11 +1,9 @@
-package game.items.scraps;
+package game.items.devices;
 
 import edu.monash.fit2099.engine.actors.Actor;
 
 import java.util.List;
 
 public interface Narratable {
-
-    List<String> getMonologues(Actor actor);
-
+    List<Monologue> getMonologues(Actor actor);
 }
