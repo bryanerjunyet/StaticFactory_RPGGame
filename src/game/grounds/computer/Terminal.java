@@ -7,7 +7,7 @@ import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
 import game.actions.BuyAction;
 import game.actions.TeleportAction;
-import game.items.Theseus;
+import game.items.devices.Theseus;
 import game.items.scraps.Purchasable;
 import game.items.weapons.DragonSlayerSword;
 import game.items.foods.EnergyDrink;
