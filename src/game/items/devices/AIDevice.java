@@ -64,12 +64,12 @@ public class AIDevice extends Item implements Purchasable, Narratable{
      */
     private List<Monologue> initializeMonologues() {
         List<Monologue> initialMonologues = new ArrayList<>();
-        initialMonologues.add(new Monologue("The factory will never gonna give you up, valuable intern!", Monologue.CONDITION_NONE, 0));
-        initialMonologues.add(new Monologue("We promise we never gonna let you down with a range of staff benefits.", Monologue.CONDITION_NONE, 0));
-        initialMonologues.add(new Monologue("We never gonna run around and desert you, dear intern!", Monologue.CONDITION_NONE, 0));
-        initialMonologues.add(new Monologue("We never gonna make you cry with unfair compensation.", Monologue.CONDITION_MIN_ITEMS, MIN_ITEMS_FOR_MONOLOGUE));
-        initialMonologues.add(new Monologue("Trust is essential in this business. We promise we never gonna say goodbye to a valuable intern like you.", Monologue.CONDITION_MIN_BALANCE, MIN_BALANCE_FOR_MONOLOGUE));
-        initialMonologues.add(new Monologue("Don't worry, we never gonna tell a lie and hurt you, unlike those hostile creatures.", Monologue.CONDITION_LOW_HEALTH, LOW_HEALTH_THRESHOLD));
+        initialMonologues.add(new Monologue("The factory will never gonna give you up, valuable intern!", Condition.NONE, 0));
+        initialMonologues.add(new Monologue("We promise we never gonna let you down with a range of staff benefits.", Condition.NONE, 0));
+        initialMonologues.add(new Monologue("We never gonna run around and desert you, dear intern!", Condition.NONE, 0));
+        initialMonologues.add(new Monologue("We never gonna make you cry with unfair compensation.", Condition.MIN_ITEMS, MIN_ITEMS_FOR_MONOLOGUE));
+        initialMonologues.add(new Monologue("Trust is essential in this business. We promise we never gonna say goodbye to a valuable intern like you.", Condition.MIN_BALANCE, MIN_BALANCE_FOR_MONOLOGUE));
+        initialMonologues.add(new Monologue("Don't worry, we never gonna tell a lie and hurt you, unlike those hostile creatures.", Condition.LOW_HEALTH, LOW_HEALTH_THRESHOLD));
         return initialMonologues;
     }
 
@@ -114,6 +114,7 @@ public class AIDevice extends Item implements Purchasable, Narratable{
      * @param owner The actor that is interacting with the AI device.
      * @return A list of actions that the player can perform on the AI device.
      */
+    @Override
     public ActionList allowableActions(Actor owner) {
         ActionList actions = new ActionList();
         if (isActiveSubscription()) {

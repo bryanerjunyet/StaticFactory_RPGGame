@@ -8,25 +8,9 @@ import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
  * @author Created by: Ang Qiao Xin
  */
 public class Monologue {
-    /**
-     * Unique identifier for this specific condition none.
-     */
-    public static final int CONDITION_NONE = 0;
-    /**
-     * Unique identifier for this specific condition min items.
-     */
-    public static final int CONDITION_MIN_ITEMS = 1;
-    /**
-     * Unique identifier for this specific condition min balance.
-     */
-    public static final int CONDITION_MIN_BALANCE = 2;
-    /**
-     * Unique identifier for this specific condition low health.
-     */
-    public static final int CONDITION_LOW_HEALTH = 3;
 
     private final String message;
-    private final int condition;
+    private final Condition condition;
     private final int threshold;
 
     /**
@@ -35,7 +19,7 @@ public class Monologue {
      * @param condition The condition of the monologue.
      * @param threshold The threshold of the monologue.
      */
-    public Monologue(String message, int condition, int threshold) {
+    public Monologue(String message, Condition condition, int threshold) {
         this.message = message;
         this.condition = condition;
         this.threshold = threshold;
@@ -56,13 +40,13 @@ public class Monologue {
      */
     public boolean isValid(Actor actor) {
         switch (condition) {
-            case CONDITION_MIN_ITEMS:
+            case MIN_ITEMS:
                 return actor.getItemInventory().size() > threshold;
-            case CONDITION_MIN_BALANCE:
+            case MIN_BALANCE:
                 return actor.getBalance() > threshold;
-            case CONDITION_LOW_HEALTH:
+            case LOW_HEALTH:
                 return actor.getAttribute(BaseActorAttributes.HEALTH) < threshold;
-            case CONDITION_NONE:
+            case NONE:
             default:
                 return true;
         }
