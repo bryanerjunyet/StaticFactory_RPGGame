@@ -1,11 +1,11 @@
-package game.items.scraps;
+package game.items.devices;
 
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
-import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.Location;
 import game.actions.ListenAction;
+import game.items.scraps.Purchasable;
 import game.status.Status;
 
 import java.util.ArrayList;
@@ -21,7 +21,7 @@ public class AIDevice extends Item implements Purchasable, Narratable{
     private int ticksSinceLastFee = 0;
     private boolean activeSubscription = true;
 
-    private List<String> monologues;
+    private List<Monologue> monologues;
 
     public AIDevice() {
         super("Astley, an AI device", 'z', true);
@@ -48,34 +48,24 @@ public class AIDevice extends Item implements Purchasable, Narratable{
         }
     }
 
-    private List<String> initializeMonologues() {
-        List<String> initialMonologues = new ArrayList<>();
-        initialMonologues.add("The factory will never gonna give you up, valuable intern!");
-        initialMonologues.add("We promise we never gonna let you down with a range of staff benefits.");
-        initialMonologues.add("We never gonna run around and desert you, dear intern!");
+    private List<Monologue> initializeMonologues() {
+        List<Monologue> initialMonologues = new ArrayList<>();
+        initialMonologues.add(new Monologue("The factory will never gonna give you up, valuable intern!", Monologue.CONDITION_NONE, 0));
+        initialMonologues.add(new Monologue("We promise we never gonna let you down with a range of staff benefits.", Monologue.CONDITION_NONE, 0));
+        initialMonologues.add(new Monologue("We never gonna run around and desert you, dear intern!", Monologue.CONDITION_NONE, 0));
+        initialMonologues.add(new Monologue("We never gonna make you cry with unfair compensation.", Monologue.CONDITION_MIN_ITEMS, MIN_ITEMS_FOR_MONOLOGUE));
+        initialMonologues.add(new Monologue("Trust is essential in this business. We promise we never gonna say goodbye to a valuable intern like you.", Monologue.CONDITION_MIN_BALANCE, MIN_BALANCE_FOR_MONOLOGUE));
+        initialMonologues.add(new Monologue("Don't worry, we never gonna tell a lie and hurt you, unlike those hostile creatures.", Monologue.CONDITION_LOW_HEALTH, LOW_HEALTH_THRESHOLD));
         return initialMonologues;
     }
 
-    @Override
-    public List<String> getMonologues(Actor actor) {
-        List<String> relevantMonologues = new ArrayList<>(monologues);
-        int numItems = actor.getItemInventory().size();
-        int actorBalance = actor.getBalance();
-        int actorHealth = actor.getAttribute(BaseActorAttributes.HEALTH);
 
-        if (numItems > MIN_ITEMS_FOR_MONOLOGUE) {
-            relevantMonologues.add("We never gonna make you cry with unfair compensation.");
-        }
-        if (actorBalance > MIN_BALANCE_FOR_MONOLOGUE) {
-            relevantMonologues.add("Trust is essential in this business. We promise we never gonna say goodbye to a valuable intern like you.");
-        }
-        if (actorHealth < LOW_HEALTH_THRESHOLD) {
-            relevantMonologues.add("Don't worry, we never gonna tell a lie and hurt you, unlike those hostile creatures.");
-        }
-        return relevantMonologues;
+    @Override
+    public List<Monologue> getMonologues(Actor actor) {
+        return new ArrayList<>(monologues);
     }
 
-    public void setMonologues(List<String> newMonologues) {
+    public void setMonologues(List<Monologue> newMonologues) {
         this.monologues = new ArrayList<>(newMonologues);
     }
     @Override
