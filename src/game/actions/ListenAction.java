@@ -3,8 +3,11 @@ package game.actions;
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
-import game.items.scraps.Narratable;
+import game.items.devices.Narratable;
+import java.util.ArrayList;
 import java.util.List;
+
+import game.items.devices.Monologue;
 
 public class ListenAction extends Action {
     private final Narratable narratable;
@@ -15,9 +18,19 @@ public class ListenAction extends Action {
 
     @Override
     public String execute(Actor actor, GameMap map) {
-        List<String> monologues = narratable.getMonologues(actor);
-        String monologue = narratable + ": " + monologues.get((int) (Math.random() * monologues.size()));
-        return monologue;
+        List<Monologue> validMonologues = new ArrayList<>();
+        for (Monologue monologue : narratable.getMonologues(actor)) {
+            if (monologue.isValid(actor)) {
+                validMonologues.add(monologue);
+            }
+        }
+
+        if (!validMonologues.isEmpty()) {
+            String message = validMonologues.get((int) (Math.random() * validMonologues.size())).getMessage();
+            return narratable + ": " + message;
+        }
+
+        return "";
     }
 
     @Override
