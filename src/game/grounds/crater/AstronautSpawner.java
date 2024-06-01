@@ -5,10 +5,14 @@ import game.actors.hostiles.SuspiciousAstronaut;
 
 /**
  * A class that represents the SuspiciousAstronaut spawner.
- * Created by:
- * @author Er Jun Yet
+ *
+ * @author Created by: Er Jun Yet
  */
 public class AstronautSpawner implements Spawner{
+    /**
+     * The fixed random chance of the AstronautSpawner.
+     */
+    private static final double SPAWNCHANCE = 0.05;
 
     /**
      * A method to spawn SuspiciousAstronaut and add it to the map.
@@ -16,7 +20,7 @@ public class AstronautSpawner implements Spawner{
      */
     @Override
     public void spawnHostiles(Location location) {
-        if (Math.random() <= 0.05 && !location.containsAnActor()) {
+        if (Math.random() <= SPAWNCHANCE && !location.containsAnActor()) {
             location.addActor(new SuspiciousAstronaut());
         }
     }

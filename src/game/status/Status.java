@@ -3,10 +3,9 @@ package game.status;
 /**
  * Use this enum class to represent a status.
  * Example #1: if the player is sleeping, you can attack a Status.SLEEP to the player class
- * Created by:
- * @author Riordan D. Alfredo
- * Modified by:
- * @author Er Jun Yet
+ *
+ * @author Created by: Riordan D. Alfredo
+ * @author Modified by: Er Jun Yet
  */
 public enum Status {
     /**

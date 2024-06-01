@@ -4,10 +4,9 @@ import edu.monash.fit2099.engine.positions.Ground;
 
 /**
  * A class that represents bare dirt.
- * Created by:
- * @author Riordan D. Alfredo
- * Checked by:
- * @author Er Jun Yet
+ *
+ * @author Created by: Riordan D. Alfredo
+ * @author Checked by: Er Jun Yet
  */
 public class Dirt extends Ground {
 

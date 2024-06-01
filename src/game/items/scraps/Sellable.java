@@ -3,6 +3,11 @@ package game.items.scraps;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
 
+/**
+ * An interface that represents a sellable item
+ *
+ * @author Created by: Gan Ruiqi
+ */
 public interface Sellable {
     /**
      * Gets the selling price of the item.

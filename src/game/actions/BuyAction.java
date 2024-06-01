@@ -16,17 +16,23 @@ import game.items.scraps.Purchasable;
  * @author Gan Ruiqi
  */
 public class BuyAction extends Action {
+    /**
+     * A purchasable item.
+     */
+    private final Purchasable PURCHASABLE;
 
-    private final Purchasable purchasable;
-    private final int price;
+    /**
+     * A constant of price.
+     */
+    private final int PRICE;
 
     /**
      * @param purchasable the item to be purchased
      * @param price the price of the item
      */
     public BuyAction(Purchasable purchasable, int price) {
-        this.purchasable = purchasable;
-        this.price = price;
+        this.PURCHASABLE = purchasable;
+        this.PRICE = price;
     }
     /**
      * Executes the purchase action.
@@ -39,16 +45,16 @@ public class BuyAction extends Action {
      */
     @Override
     public String execute(Actor actor, GameMap map) {
-        if (actor.getBalance() >= price) {
-            actor.deductBalance(price);
-            if (purchasable.buyProcess()) {
-                actor.addItemToInventory((Item) purchasable);
-                return actor + " purchases " + purchasable + " at the price of " + price + " gold";
+        if (actor.getBalance() >= PRICE) {
+            actor.deductBalance(PRICE);
+            if (PURCHASABLE.buyProcess()) {
+                actor.addItemToInventory((Item) PURCHASABLE);
+                return actor + " purchases " + PURCHASABLE + " at the price of " + PRICE + " gold";
             } else {
-                return actor + " purchases " + purchasable + " but it has disappear with " + price + " gold";
+                return actor + " purchases " + PURCHASABLE + " but it has disappear with " + PRICE + " gold";
             }
         }
-        return actor + " needs "+ (price-actor.getBalance()) + " gold more to purchases "+ purchasable;
+        return actor + " needs "+ (PRICE-actor.getBalance()) + " gold more to purchases "+ PURCHASABLE;
     }
 
     /**
@@ -58,7 +64,7 @@ public class BuyAction extends Action {
      */
     @Override
     public String menuDescription(Actor actor) {
-        return actor + " purchases " + purchasable;
+        return actor + " purchases " + PURCHASABLE;
     }
 }
 

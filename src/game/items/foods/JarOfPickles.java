@@ -11,22 +11,37 @@ import game.items.scraps.Sellable;
 
 /**
  * A class that represents the jar of pickles.
- * Created by:
- * @author Gan Ruiqi
+ *
+ * @author Created by: Gan Ruiqi
  */
 public class JarOfPickles extends Item implements Consumable, Sellable {
-    private final int hitPoints;
-    private final int price;
-    private static final double expireChance = 0.5;
-    private static final double sellChance = 0.5;
+    /**
+     * The hitpoint of the JarOfPickles.
+     */
+    private final int HITPOINT;
+
+    /**
+     * The price of the JarOfPickles.
+     */
+    private final int PRICE;
+
+    /**
+     * The fixed random chance of the JarOfPickles.
+     */
+    private static final double EXPIRECHANCE = 0.5;
+
+    /**
+     * The fixed random chance of the JarOfPickles.
+     */
+    private static final double SELLCHANCE = 0.5;
 
     /**
      * Constructor.
      */
     public JarOfPickles() {
         super("Jar Of Pickles", 'n', true);
-        this.hitPoints = 1;
-        this.price = 25;
+        this.HITPOINT = 1;
+        this.PRICE = 25;
     }
 
     /**
@@ -36,7 +51,7 @@ public class JarOfPickles extends Item implements Consumable, Sellable {
      */
     @Override
     public int getHitPoints() {
-        return hitPoints;
+        return HITPOINT;
     }
 
     /**
@@ -48,7 +63,7 @@ public class JarOfPickles extends Item implements Consumable, Sellable {
     @Override
     public ActionList allowableActions(Actor owner) {
         ActionList actions = new ActionList();
-        if (Math.random() <= expireChance) {
+        if (Math.random() <= EXPIRECHANCE) {
             actions.add(new HurtAction(this));
         }
         else  {
@@ -65,10 +80,10 @@ public class JarOfPickles extends Item implements Consumable, Sellable {
      */
     @Override
     public int getSellPrice() {
-        if (Math.random() <= sellChance) {
-            return price * 2;
+        if (Math.random() <= SELLCHANCE) {
+            return PRICE * 2;
         }
-        return price;
+        return PRICE;
     }
 
     /**

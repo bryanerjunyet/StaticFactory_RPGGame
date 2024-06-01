@@ -15,10 +15,13 @@ import java.util.Random;
 
 /**
  * Class representing an AlienBug character.
- * Created by:
- * @author Er Jun Yet
+ *
+ * @author Created by: Er Jun Yet
  */
 public class AlienBug extends Hostile{
+    /**
+     * A constant of hitpoints.
+     */
     private static final int HIT_POINTS = 2;
 
     /**

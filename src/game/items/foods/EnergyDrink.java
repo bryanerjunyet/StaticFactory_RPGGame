@@ -8,14 +8,24 @@ import game.items.scraps.Purchasable;
 
 /**
  * A class that represents an energy drink.
- * Created by:
- * @author Chew Ken Yang and Ang Qiao Xin
+ *
+ * @author Created by: Chew Ken Yang and Ang Qiao Xin
  */
-
 public class EnergyDrink extends Item implements Consumable, Purchasable {
-    private final int price;
-    private final int hitPoints;
-    private final static double buyChance = 0.2;
+    /**
+     * The price of the EnergyDrink.
+     */
+    private final int PRICE;
+
+    /**
+     * The hitpoints of the EnergyDrink.
+     */
+    private final int HITPOINTS;
+
+    /**
+     * The fixed random chance of the EnergyDrink.
+     */
+    private final static double BUYCHANCE = 0.2;
 
     /**
      * Constructor for the EnergyDrink class.
@@ -24,8 +34,8 @@ public class EnergyDrink extends Item implements Consumable, Purchasable {
      */
     public EnergyDrink() {
         super("Energy Drink", '*', true);
-        this.price = 10;
-        this.hitPoints = 1;
+        this.PRICE = 10;
+        this.HITPOINTS = 1;
     }
 
 
@@ -36,7 +46,7 @@ public class EnergyDrink extends Item implements Consumable, Purchasable {
      */
     @Override
     public int getHitPoints(){
-        return hitPoints;
+        return HITPOINTS;
     }
 
     /**
@@ -47,10 +57,10 @@ public class EnergyDrink extends Item implements Consumable, Purchasable {
      */
     @Override
     public int getBuyPrice(){
-        if (Math.random() <= buyChance){
-            return price * 2;
+        if (Math.random() <= BUYCHANCE){
+            return PRICE * 2;
         }
-        return price;
+        return PRICE;
     }
 
     @Override

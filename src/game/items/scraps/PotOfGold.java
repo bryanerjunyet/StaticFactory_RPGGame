@@ -8,19 +8,26 @@ import game.actions.CollectAction;
 
 /**
  * A class that represents the pot of gold that has gold inside.
- * Created by:
- * @author Gan Ruiqi
+ *
+ * @author Created by: Gan Ruiqi
  */
 public class PotOfGold extends Item implements Sellable {
+    /**
+     * The price of the PotOfGold.
+     */
+    private final int PRICE;
 
-    private final int price;
-    private static final double sellChance = 0.25 ;
+    /**
+     * The fixed random chance of the PotOfGold.
+     */
+    private static final double SELLCHANCE = 0.25 ;
+
     /**
      * Constructor.
      */
     public PotOfGold() {
         super("Pot of Gold", '$', true);
-        this.price = 500;
+        this.PRICE = 500;
     }
 
     /**
@@ -44,10 +51,10 @@ public class PotOfGold extends Item implements Sellable {
      */
     @Override
     public int getSellPrice() {
-        if (Math.random() <= sellChance) {
+        if (Math.random() <= SELLCHANCE) {
             return 0;
         }
-        return price;
+        return PRICE;
     }
 
     /**

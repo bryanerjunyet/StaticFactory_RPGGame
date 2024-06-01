@@ -6,16 +6,25 @@ import edu.monash.fit2099.engine.positions.GameMap;
 
 /**
  * A class that represents a Toilet Paper Roll.
- * Created by:
- * @author Chew Ken Yang and Ang Qiao Xin
- * Modified by:
- * @author Gan Ruiqi
+ *
+ * @author Created by: Chew Ken Yang and Ang Qiao Xin
+ * @author Modified by: Gan Ruiqi
  */
-
 public class ToiletPaperRoll extends Item implements Purchasable,Sellable {
-    private final int price;
-    private static final double dieChance = 0.5;
-    private static final double buyChance = 0.75;
+    /**
+     * The price of the ToiletPaperRoll.
+     */
+    private final int PRICE;
+
+    /**
+     * The fixed random chance of the ToiletPaperRoll.
+     */
+    private static final double DIECHANCE = 0.5;
+
+    /**
+     * The fixed random chance of the ToiletPaperRoll.
+     */
+    private static final double BUYCHANCE = 0.75;
 
     /**
      * Constructor for the ToiletPaperRoll class.
@@ -24,7 +33,7 @@ public class ToiletPaperRoll extends Item implements Purchasable,Sellable {
      */
     public ToiletPaperRoll() {
         super("Toilet Paper Roll", 's', true);
-        this.price = 5;
+        this.PRICE = 5;
     }
 
     /**
@@ -35,10 +44,10 @@ public class ToiletPaperRoll extends Item implements Purchasable,Sellable {
      */
     @Override
     public int getBuyPrice(){
-        if (Math.random() <= buyChance){
-            return (price - 4);
+        if (Math.random() <= BUYCHANCE){
+            return (PRICE - 4);
         }
-        return price;
+        return PRICE;
     }
 
     /**
@@ -56,8 +65,9 @@ public class ToiletPaperRoll extends Item implements Purchasable,Sellable {
      *
      * @return the price of the ToiletPaperRoll
      */
+    @Override
     public int getSellPrice(){
-        return (price-4);
+        return (PRICE-4);
     }
 
     /**
@@ -68,8 +78,9 @@ public class ToiletPaperRoll extends Item implements Purchasable,Sellable {
      * @param map the current game map
      * @return true indicating the sell process is successful
      */
+    @Override
     public boolean sellProcess(Actor actor, GameMap map){
-        if (Math.random() <= dieChance) {
+        if (Math.random() <= DIECHANCE) {
             actor.unconscious(actor, map);
             return false;
         }

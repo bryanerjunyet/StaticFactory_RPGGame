@@ -11,21 +11,23 @@ import game.items.scraps.Sellable;
  * This action represents that the actor can sell things in the game.
  * This action add the price of the item to the actor's balance and remove
  * the sold item from the actor's inventory.
- * Created by:
- * @author Gan Ruiqi
+ *
+ * @author Created by: Gan Ruiqi
  */
 public class SellAction extends Action {
-
-    private final Sellable sellable;
-    private final int price;
+    /**
+     * A Sellable item.
+     */
+    private final Sellable SELLABLE;
+    private final int PRICE;
 
     /**
      * @param sellable the item to be sold
      * @param price the price of the item
      */
     public SellAction(Sellable sellable, int price) {
-        this.sellable = sellable;
-        this.price = price;
+        this.SELLABLE = sellable;
+        this.PRICE = price;
     }
     /**
      * Executes the sell action.
@@ -39,15 +41,15 @@ public class SellAction extends Action {
     @Override
     public String execute(Actor actor, GameMap map) {
         for (Item item : actor.getItemInventory()) {
-            if (item.toString().equals(sellable.toString())) {
-                if(sellable.sellProcess(actor, map)) {
-                    actor.addBalance(price);
+            if (item.toString().equals(SELLABLE.toString())) {
+                if(SELLABLE.sellProcess(actor, map)) {
+                    actor.addBalance(PRICE);
                     actor.removeItemFromInventory(item);
-                    return actor + " sells " + sellable + " and earn " + price + " golds";
+                    return actor + " sells " + SELLABLE + " and earn " + PRICE + " golds";
                 }
             }
         }
-        return actor + " failed to sell " + sellable;
+        return actor + " failed to sell " + SELLABLE;
     }
 
     /**
@@ -57,7 +59,7 @@ public class SellAction extends Action {
      */
     @Override
     public String menuDescription(Actor actor) {
-        return actor + " sells " + sellable;
+        return actor + " sells " + SELLABLE;
     }
 }
 

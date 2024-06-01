@@ -10,16 +10,20 @@ import game.status.Status;
 
 /**
  * A class that represents a Dragon Slayer Sword.
- * Created by:
- * @author Chew Ken Yang and Ang Qiao Xin
- * Modified by:
- * @author Gan Ruiqi
+ *
+ * @author Created by: Chew Ken Yang and Ang Qiao Xin
+ * @author Modified by: Gan Ruiqi
  */
-
 public class DragonSlayerSword extends WeaponItem implements Purchasable {
+    /**
+     * The price of the DragonSlayerSword.
+     */
+    private final int PRICE;
 
-    private final int price;
-    private static final double buyChance = 0.5;
+    /**
+     * The fixed random chance of the DragonSlayerSword.
+     */
+    private static final double BUYCHANCE = 0.5;
 
     /**
      * Constructor for the DragonSlayerSword class.
@@ -28,7 +32,7 @@ public class DragonSlayerSword extends WeaponItem implements Purchasable {
      */
     public DragonSlayerSword() {
         super("Dragon Slayer Sword" , 'x' ,50 , "slashes",75);
-        this.price = 100;
+        this.PRICE = 100;
     }
 
     /**
@@ -38,7 +42,7 @@ public class DragonSlayerSword extends WeaponItem implements Purchasable {
      */
     @Override
     public int getBuyPrice(){
-        return price;
+        return PRICE;
     }
 
     /**
@@ -49,7 +53,7 @@ public class DragonSlayerSword extends WeaponItem implements Purchasable {
      */
     @Override
     public boolean buyProcess(){
-        if (Math.random() <= buyChance){
+        if (Math.random() <= BUYCHANCE){
             return false;
         }
         return true;

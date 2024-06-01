@@ -7,11 +7,18 @@ import game.items.scraps.PotOfGold;
 
 /**
  * Class representing the CollectAction by an Actor
- * Created by:
- * @author Gan Ruiqi
+ *
+ * @author Created by: Gan Ruiqi
  */
 public class CollectAction extends Action {
+    /**
+     * A pot of gold to collect.
+     */
     private PotOfGold potOfGold;
+
+    /**
+     * Amount of gold to collect.
+     */
     private int gold;
 
     /**

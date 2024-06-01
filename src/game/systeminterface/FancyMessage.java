@@ -4,10 +4,8 @@ package game.systeminterface;
  * Fancy messages used to print the game title
  * Font obtained from: <a href="https://patorjk.com/software/taag/#p=display&f=Georgia11&t=">link</a>
  * Font: Georgia11
- * Created by:
- * @author Adrian Kristanto
- * Checked by:
- * @author Er Jun Yet
+ * @author Created by: Adrian Kristanto
+ * @author Checked by: Er Jun Yet
  */
 public class FancyMessage {
     public static String TITLE =

@@ -5,17 +5,22 @@ import game.actors.hostiles.HuntsmanSpider;
 
 /**
  * A class that represents the HuntsmanSpider spawner.
- * Edited by:
- * @author Er Jun Yet
+ *
+ * @author Created by: Er Jun Yet
  */
 public class SpiderSpawner implements Spawner{
+    /**
+     * The fixed random chance of the SpiderSpawner.
+     */
+    private static final double SPAWNCHANCE = 0.05;
+
     /**
      * A method to spawn HuntsmanSpider.
      * @param location Location to spawn the HuntsmanSpider.
      */
     @Override
     public void spawnHostiles(Location location) {
-        if (Math.random() <= 0.05 && !location.containsAnActor()) {
+        if (Math.random() <= SPAWNCHANCE && !location.containsAnActor()) {
             location.addActor(new HuntsmanSpider());
         }
     }

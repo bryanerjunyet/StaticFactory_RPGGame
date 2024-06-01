@@ -11,10 +11,9 @@ import game.items.foods.Consumable;
 
 /**
  * Class representing a puddle ground
- * Created by:
- * @author Er Jun Yet
- * Modified by:
- * @author Gan Ruiqi
+ *
+ * @author Created by: Er Jun Yet
+ * @author Modified by: Gan Ruiqi
  */
 public class Puddle extends Ground implements Consumable {
 

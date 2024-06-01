@@ -5,10 +5,9 @@ import edu.monash.fit2099.engine.positions.Ground;
 
 /**
  * A class that represents a wall.
- * Created by:
- * @author Riordan D. Alfredo
- * Checked by:
- * @author Er Jun Yet
+ *
+ * @author Created by: Riordan D. Alfredo
+ * @author Checked by: Er Jun Yet
  */
 public class Wall extends Ground {
     /**

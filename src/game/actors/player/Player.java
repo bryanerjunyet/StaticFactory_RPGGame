@@ -12,10 +12,9 @@ import game.status.Status;
 
 /**
  * Class representing the Player.
- * Created by:
- * @author Adrian Kristanto
- * Modified by:
- * @author Er Jun Yet and Gan Ruiqi
+ *
+ * @author Created by: Adrian Kristanto
+ * @author Modified by: Er Jun Yet and Gan Ruiqi
  */
 public class Player extends Actor {
     /**

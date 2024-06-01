@@ -6,10 +6,9 @@ import game.status.Status;
 
 /**
  * A class that represents the floor inside a building.
- * Created by:
- * @author Riordan D. Alfredo
- * Modified by:
- * @author Er Jun Yet
+ *
+ * @author Created by: Riordan D. Alfredo
+ * @author Modified by: Er Jun Yet
  */
 public class Floor extends Ground {
     /*

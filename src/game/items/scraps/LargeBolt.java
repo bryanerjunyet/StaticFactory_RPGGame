@@ -6,21 +6,22 @@ import edu.monash.fit2099.engine.positions.GameMap;
 
 /**
  * A class that represents a large bolt.
- * Edited by:
- * @author Er Jun Yet
- * Modified by:
- * @author Gan Ruiqi
+ *
+ * @author Edited by: Er Jun Yet
+ * @author Modified by: Gan Ruiqi
  */
 public class LargeBolt extends Item implements Sellable {
-
-    private final int price;
+    /**
+     * The price of the LargeBolt.
+     */
+    private final int PRICE;
 
     /**
      * Constructor of LargeBolt.
      */
     public LargeBolt() {
         super("Large bolt", '+', true);
-        this.price = 25;
+        this.PRICE = 25;
     }
 
     /**
@@ -28,8 +29,9 @@ public class LargeBolt extends Item implements Sellable {
      *
      * @return the price of the LargeBolt
      */
+    @Override
     public int getSellPrice(){
-        return price;
+        return PRICE;
     }
 
     /**

@@ -12,8 +12,8 @@ import java.util.Random;
 
 /**
  * A class that figures out a StealAction that will steal an item from the ground.
- * Created by:
- * @author Er Jun Yet and Ang Qiao Xin
+ *
+ * @author Created by: Er Jun Yet and Ang Qiao Xin
  */
 public class StealBehaviour implements Behaviour {
     /**

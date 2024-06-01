@@ -6,8 +6,8 @@ import game.status.Status;
 
 /**
  * Class representing the HuntsmanSpider hostile character.
- * Edited by:
- * @author Er Jun Yet
+ *
+ * @author Created by: Er Jun Yet
  */
 public class HuntsmanSpider extends Hostile {
     /**

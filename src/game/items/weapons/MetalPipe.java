@@ -5,27 +5,29 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.weapons.WeaponItem;
-import game.items.scraps.Purchasable;
 import game.items.scraps.Sellable;
 import game.status.Status;
 import game.actions.AttackAction;
 
 /**
  * A class that represents a metal pipe.
- * Edited by:
- * @author Er Jun Yet
- * Modified by:
- * @author Gan Ruiqi
+ *
+ * @author Edited by: Er Jun Yet
+ * @author Modified by: Gan Ruiqi
  */
 public class MetalPipe extends WeaponItem implements Sellable {
-    private final int price;
+    /**
+     * The price of the MetalPipe.
+     */
+    private final int PRICE;
+
     /**
      * Constructor of MetalPipe.
      *
      */
     public MetalPipe() {
         super("Metal pipe", '!', 1, "hits", 20);
-        this.price = 35;
+        this.PRICE = 35;
     }
 
     /**
@@ -49,7 +51,7 @@ public class MetalPipe extends WeaponItem implements Sellable {
      */
     @Override
     public int getSellPrice() {
-        return price;
+        return PRICE;
     }
 
     /**

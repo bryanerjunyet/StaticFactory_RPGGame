@@ -8,11 +8,18 @@ import game.items.foods.Consumable;
 
 /**
  * Class representing the HurtAction by an Actor
- * Created by:
- * @author Gan Ruiqi
+ *
+ * @author Created by: Gan Ruiqi
  */
 public class HurtAction extends Action {
+    /**
+     * A consumable item.
+     */
     private Consumable consumable;
+
+    /**
+     * Hitpoint provided by the consumable item.
+     */
     private int hitPoints;
 
     /**

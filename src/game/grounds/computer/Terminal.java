@@ -21,16 +21,25 @@ import java.util.Map.Entry;
 
 /**
  * A class that represents Terminal that allow player to purchase items .
- * Created by:
- * @author Chew Ken Yang and Ang Qiao Xin
+ *
+ * @author Created by: Chew Ken Yang and Ang Qiao Xin
+ * @author Modified by: Er Jun Yet
  */
 public class Terminal extends Ground implements Teleportation {
+    /**
+     * A list of purchasable items available at the terminal.
+     */
     private List<Purchasable> purchasableItems;
+
+    /**
+     * A map of terminal stations that the actor can teleport to.
+     */
     private Map<String, Location> terminalStations;
 
     /**
      * Constructor for the Terminal.
-     * Initializes the terminal with purchasable items.
+     * Initializes the terminal with purchasable items and terminal stations all over the world.
+     * @param terminalStations a map of terminal stations that the actor can teleport to
      */
     public Terminal(Map<String, Location> terminalStations) {
         super('=');
@@ -52,6 +61,12 @@ public class Terminal extends Ground implements Teleportation {
         return purchasableItems;
     }
 
+    /**
+     * Returns a list of teleport locations that the actor can teleport to.
+     *
+     * @param currentLocation The current location of the actor.
+     * @return A list of teleport locations that the actor can teleport to.
+     */
     @Override
     public List<Entry<String, Location>> teleportLocation(Location currentLocation) {
         List<Entry<String, Location>> teleportLocations = new ArrayList<>();
@@ -66,6 +81,11 @@ public class Terminal extends Ground implements Teleportation {
         return teleportLocations;
     }
 
+    /**
+     * Returns the name of the teleportation device.
+     *
+     * @return The name of the teleportation device.
+     */
     @Override
     public String getTeleportDevice() {
         return "Terminal";

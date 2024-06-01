@@ -11,8 +11,8 @@ import java.util.Random;
 
 /**
  * Class representing the AttackAction by an Actor
- * Edited by:
- * @author Er Jun Yet
+ *
+ * @author Edited by: Er Jun Yet
  */
 public class AttackAction extends Action {
 

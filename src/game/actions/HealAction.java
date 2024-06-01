@@ -8,13 +8,19 @@ import game.items.foods.Consumable;
 
 /**
  * Class representing the HealAction by an Actor
- * Created by:
- * @author Er Jun Yet
- * Modified by:
- * @author Gan Ruiqi
+ *
+ * @author Created by: Er Jun Yet
+ * @author Modified by: Gan Ruiqi
  */
 public class HealAction extends Action {
+    /**
+     * A consumable item.
+     */
     private Consumable consumable;
+
+    /**
+     * Hitpoint provided by the consumable item.
+     */
     private int hitPoints;
 
     /**

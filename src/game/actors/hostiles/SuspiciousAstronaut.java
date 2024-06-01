@@ -13,12 +13,18 @@ import game.status.Status;
 
 /**
  * A class that represents the SuspiciousAstronaut hostile creature.
- * Created by:
- * @author Er Jun Yet and Ang Qiao Xin
+ *
+ * @author Created by: Er Jun Yet and Ang Qiao Xin
  */
 public class SuspiciousAstronaut extends Hostile {
-
+    /**
+     * A field of LONG_MAX
+     */
     private static int LONG_MAX;
+
+    /**
+     * A constant of hitpoints.
+     */
     private static final int HIT_POINTS = 99;
 
     /**

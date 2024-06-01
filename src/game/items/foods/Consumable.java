@@ -4,8 +4,8 @@ import edu.monash.fit2099.engine.actors.Actor;
 
 /**
  * Represents a consumable item interface in the game.
- * Created by:
- * @author Gan Ruiqi
+ *
+ * @author Created by: Gan Ruiqi
  */
 public interface Consumable {
 

@@ -13,13 +13,14 @@ import edu.monash.fit2099.engine.actors.Behaviour;
 /**
  /**
  * Class representing the WanderBehaviour by an Actor or NPC
- * Created by:
- * @author Riordan D. Alfredo
- * Modified by:
- * @author Er Jun Yet
+ *
+ * @author Created by: Riordan D. Alfredo
+ * @author Modified by: Er Jun Yet
  */
 public class WanderBehaviour implements Behaviour {
-
+    /**
+     * A Randomisation.
+     */
     private final Random random = new Random();
 
     /**

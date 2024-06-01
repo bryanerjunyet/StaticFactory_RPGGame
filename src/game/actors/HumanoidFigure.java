@@ -19,10 +19,13 @@ import java.util.List;
 
 /**
  * Class representing a Humanoid Figure as an actor in the game.
- * Created by:
- * @author Gan Ruiqi
+ *
+ * @author Created by: Gan Ruiqi
  */
 public class HumanoidFigure extends Actor {
+    /**
+     * A list of sellable items.
+     */
     private final List<Sellable> sellableItems;
 
     /**
