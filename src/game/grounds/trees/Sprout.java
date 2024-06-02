@@ -1,6 +1,7 @@
 package game.grounds.trees;
 
 import edu.monash.fit2099.engine.positions.Location;
+import game.grounds.trees.treefeatures.GrowthStage;
 import game.items.foods.fruits.SmallFruit;
 
 /**
@@ -9,25 +10,18 @@ import game.items.foods.fruits.SmallFruit;
  * @author Er Jun Yet
  */
 public class Sprout extends Inheritree {
+    private final int GROWTH_LIMIT;
     /**
      * Constructor of young Inheritree.
      */
     public Sprout() {
         super(',', 0);
+        this.GROWTH_LIMIT = 3;
+        this.treeFeatures.add(new GrowthStage(this, GROWTH_LIMIT));
     }
 
-    /**
-     * The young Inheritree experience the passage of time by dropping small fruits occasionally.
-     * @param location The location of the young Inheritree.
-     */
     @Override
-    public void tick(Location location) {
-        if (age == 3) {
-            Sapling sapling = new Sapling();
-            location.setGround(sapling);
-            sapling.tick(location);
-        } else {
-            age++;
-        }
+    public void nextGrowthStage(Location location){
+        location.setGround(new Sapling());
     }
 }
