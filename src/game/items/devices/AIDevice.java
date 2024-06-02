@@ -19,7 +19,7 @@ public class AIDevice extends Item implements Purchasable, Narratable{
     private static final int MIN_ITEMS_FOR_MONOLOGUE = 10;
     private static final int MIN_BALANCE_FOR_MONOLOGUE = 50;
     private static final int LOW_HEALTH_THRESHOLD = 2;
-    private final int price;
+    private final int PRICE;
     private int ticksSinceLastFee = 0;
     private boolean activeSubscription = true;
 
@@ -30,7 +30,7 @@ public class AIDevice extends Item implements Purchasable, Narratable{
      */
     public AIDevice() {
         super("Astley, an AI device", 'z', true);
-        this.price = 50;
+        this.PRICE = 50;
         this.monologues = initializeMonologues();
     }
 
@@ -97,7 +97,7 @@ public class AIDevice extends Item implements Purchasable, Narratable{
      */
     @Override
     public int getBuyPrice() {
-        return price;
+        return PRICE;
     }
 
     /**
