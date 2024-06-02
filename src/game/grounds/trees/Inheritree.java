@@ -1,10 +1,16 @@
 package game.grounds.trees;
 
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.actors.Behaviour;
 import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
+import game.grounds.trees.treefeatures.GrowthFeature;
+import game.grounds.trees.treefeatures.TreeFeature;
 import game.items.foods.fruits.Fruit;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * A class that represents a Inheritree.
@@ -13,6 +19,7 @@ import game.items.foods.fruits.Fruit;
  */
 public abstract class Inheritree extends Ground {
     protected int age;
+    protected List<TreeFeature> treeFeatures = new ArrayList<>();
 
     /**
      * Constructor of Inheritree.
@@ -20,26 +27,19 @@ public abstract class Inheritree extends Ground {
      * @param newInheritreeDisplay The representation of Inheritree type to display.
      * @param newAge The age of the Inheritree.
      */
+
     public Inheritree(char newInheritreeDisplay, int newAge) {
         super(newInheritreeDisplay);
         this.age = newAge;
+        this.treeFeatures.add(new GrowthFeature(this));
     }
 
-    /**
-     * A method to produce the fruit surrounding the Inheritree.
-     *
-     * @param treeLocation The location of the tree.
-     * @param fruit The fruit to be produced.
-     * @param production The production rate of the fruit.
-     */
-    public void dropFruit(Location treeLocation, Fruit fruit, double production) {
-        if (Math.random() <= production){
-            for (Exit exit : treeLocation.getExits()) {
-                Location destination = exit.getDestination();
-                destination.addItem(fruit);
-                break;
-            }
-        }
+    public int getAge(){
+        return age;
+    }
+
+    public void grow(){
+        age++;
     }
 
     /**
@@ -52,5 +52,13 @@ public abstract class Inheritree extends Ground {
         return false;
     }
 
+    @Override
+    public void tick(Location location) {
+        for (TreeFeature treeFeature: treeFeatures){
+            treeFeature.exhibitFeature(location);
+        }
+    }
+
+    public abstract void nextGrowthStage(Location location);
 }
 
