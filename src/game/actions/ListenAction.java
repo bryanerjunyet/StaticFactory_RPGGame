@@ -38,8 +38,8 @@ public class ListenAction extends Action {
             }
         }
         if (!validMonologues.isEmpty()) {
-            String message = validMonologues.get((int) (Math.random() * validMonologues.size())).getMessage();
-            return narratable + ": " + message;
+            String message = narratable + ": " + validMonologues.get((int) (Math.random() * validMonologues.size())).getMessage();
+            return message;
         }
 
         return "";
