@@ -59,21 +59,6 @@ public class AIDevice extends Item implements Purchasable, Narratable{
     }
 
     /**
-     * Method to initialize the monologues that the AI device can provide.
-     * @return A list of monologues.
-     */
-    private List<Monologue> initializeMonologues() {
-        List<Monologue> initialMonologues = new ArrayList<>();
-        initialMonologues.add(new Monologue("The factory will never gonna give you up, valuable intern!", Condition.NONE, 0));
-        initialMonologues.add(new Monologue("We promise we never gonna let you down with a range of staff benefits.", Condition.NONE, 0));
-        initialMonologues.add(new Monologue("We never gonna run around and desert you, dear intern!", Condition.NONE, 0));
-        initialMonologues.add(new Monologue("We never gonna make you cry with unfair compensation.", Condition.MIN_ITEMS, MIN_ITEMS_FOR_MONOLOGUE));
-        initialMonologues.add(new Monologue("Trust is essential in this business. We promise we never gonna say goodbye to a valuable intern like you.", Condition.MIN_BALANCE, MIN_BALANCE_FOR_MONOLOGUE));
-        initialMonologues.add(new Monologue("Don't worry, we never gonna tell a lie and hurt you, unlike those hostile creatures.", Condition.LOW_HEALTH, LOW_HEALTH_THRESHOLD));
-        return initialMonologues;
-    }
-
-    /**
      * Method to get the monologues that the AI device can provide.
      * @param actor The actor that is interacting with the AI device.
      * @return A list of monologues.
@@ -81,14 +66,6 @@ public class AIDevice extends Item implements Purchasable, Narratable{
     @Override
     public List<Monologue> getMonologues(Actor actor) {
         return new ArrayList<>(monologues);
-    }
-
-    /**
-     * Method to set the monologues that the AI device can provide.
-     * @param newMonologues The new list of monologues.
-     */
-    public void setMonologues(List<Monologue> newMonologues) {
-        this.monologues = new ArrayList<>(newMonologues);
     }
 
     /**
@@ -124,11 +101,34 @@ public class AIDevice extends Item implements Purchasable, Narratable{
     }
 
     /**
+     * Method to initialize the monologues that the AI device can provide.
+     * @return A list of monologues.
+     */
+    private List<Monologue> initializeMonologues() {
+        List<Monologue> initialMonologues = new ArrayList<>();
+        initialMonologues.add(new Monologue("The factory will never gonna give you up, valuable intern!", Condition.NONE, 0));
+        initialMonologues.add(new Monologue("We promise we never gonna let you down with a range of staff benefits.", Condition.NONE, 0));
+        initialMonologues.add(new Monologue("We never gonna run around and desert you, dear intern!", Condition.NONE, 0));
+        initialMonologues.add(new Monologue("We never gonna make you cry with unfair compensation.", Condition.MIN_ITEMS, MIN_ITEMS_FOR_MONOLOGUE));
+        initialMonologues.add(new Monologue("Trust is essential in this business. We promise we never gonna say goodbye to a valuable intern like you.", Condition.MIN_BALANCE, MIN_BALANCE_FOR_MONOLOGUE));
+        initialMonologues.add(new Monologue("Don't worry, we never gonna tell a lie and hurt you, unlike those hostile creatures.", Condition.LOW_HEALTH, LOW_HEALTH_THRESHOLD));
+        return initialMonologues;
+    }
+
+    /**
      * Method to check if the subscription of the AI device is active.
      * @return True if the subscription is active, false otherwise.
      */
     public boolean isActiveSubscription() {
         return activeSubscription;
+    }
+
+    /**
+     * Method to set the monologues that the AI device can provide.
+     * @param newMonologues The new list of monologues.
+     */
+    public void setMonologues(List<Monologue> newMonologues) {
+        this.monologues = new ArrayList<>(newMonologues);
     }
 
 }
