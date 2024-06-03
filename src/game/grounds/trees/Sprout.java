@@ -1,27 +1,36 @@
 package game.grounds.trees;
 
-import edu.monash.fit2099.engine.positions.Location;
-import game.grounds.trees.treefeatures.GrowthStage;
-import game.items.foods.fruits.SmallFruit;
+import game.grounds.trees.treefeatures.MatureFeature;
+import game.grounds.trees.treetypes.ImmatureTree;
 
 /**
- * A class that represents a young Inheritree.
- * Edited by:
- * @author Er Jun Yet
+ * A class that represents a sprout Inheritree.
+ *
+ * @author Created by: Er Jun Yet
+ * @author Modified by: Chew Ken Yang
  */
-public class Sprout extends Inheritree {
-    private final int GROWTH_LIMIT;
+public class Sprout extends Inheritree implements ImmatureTree{
     /**
-     * Constructor of young Inheritree.
+     * The growth limit of the sprout.
+     */
+    private final int GROWTH_LIMIT;
+
+    /**
+     * Constructor of sprout Inheritree.
      */
     public Sprout() {
         super(',', 0);
         this.GROWTH_LIMIT = 3;
-        this.treeFeatures.add(new GrowthStage(this, GROWTH_LIMIT));
+        this.treeFeatures.add(new MatureFeature(this, GROWTH_LIMIT));
     }
 
+    /**
+     * A method that returns the next mature stage of the sprout.
+     *
+     * @return Inheritree The next mature stage of the sprout.
+     */
     @Override
-    public void nextGrowthStage(Location location){
-        location.setGround(new Sapling());
+    public Inheritree nextMatureStage(){
+        return new Sapling();
     }
 }
