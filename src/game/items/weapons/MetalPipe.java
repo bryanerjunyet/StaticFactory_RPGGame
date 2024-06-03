@@ -41,8 +41,9 @@ public class MetalPipe extends WeaponItem implements Sellable {
     @Override
     public ActionList allowableActions(Actor otherActor, Location location) {
         ActionList actions = new ActionList();
-        if (otherActor.hasCapability(Status.HOSTILE_TO_PLAYER))
+        if (otherActor.hasCapability(Status.HOSTILE_TO_PLAYER)){
             actions.add(new AttackAction(otherActor, String.format("(%d,%d)", location.x(), location.y()), this));
+        }
         if (otherActor.hasCapability(Status.FRIEND_TO_PLAYER)) {
             actions.add(new SellAction(this, this.getSellPrice()));
         }

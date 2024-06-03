@@ -37,13 +37,11 @@ public class SellAction extends Action {
      */
     @Override
     public String execute(Actor actor, GameMap map) {
-        for (Item item : actor.getItemInventory()) {
-                if(SELLABLE.sellProcess(actor, map)) {
-                    actor.addBalance(PRICE);
-                    actor.removeItemFromInventory(item);
-                    return actor + " sells " + SELLABLE + " and earn " + PRICE + " golds";
-                }
-            }
+        if(SELLABLE.sellProcess(actor, map)) {
+            actor.addBalance(PRICE);
+            actor.removeItemFromInventory((Item) SELLABLE);
+            return actor + " sells " + SELLABLE + " and earn " + PRICE + " golds";
+        }
         return actor + " failed to sell " + SELLABLE;
     }
 
