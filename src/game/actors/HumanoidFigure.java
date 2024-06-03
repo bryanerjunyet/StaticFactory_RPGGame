@@ -24,33 +24,11 @@ import java.util.List;
  */
 public class HumanoidFigure extends Actor {
     /**
-     * A list of sellable items.
-     */
-    private final List<Sellable> sellableItems;
-
-    /**
      * Constructor to initialize the Humanoid Figure with a name, display character, and list of sellable items.
      */
     public HumanoidFigure() {
         super("Humanoid Figure", 'H', 0);
-        this.sellableItems = setUpSellableItems();
-    }
-
-    /**
-     * Sets up the list of items that can be sold by this Humanoid Figure.
-     *
-     * @return List of sellable items.
-     */
-    public List<Sellable> setUpSellableItems() {
-        List<Sellable> purchasableItems = new ArrayList<>();
-        purchasableItems.add(new LargeBolt());
-        purchasableItems.add(new MetalSheet());
-        purchasableItems.add(new LargeFruit());
-        purchasableItems.add(new JarOfPickles());
-        purchasableItems.add(new MetalPipe());
-        purchasableItems.add(new PotOfGold());
-        purchasableItems.add(new ToiletPaperRoll());
-        return purchasableItems;
+        this.addCapability(Status.FRIEND_TO_PLAYER);
     }
 
     /**
@@ -64,26 +42,5 @@ public class HumanoidFigure extends Actor {
     @Override
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
         return new DoNothingAction();
-    }
-
-    /**
-     * Returns a new collection of the Actions that the otherActor can do to the current Actor.
-     * @param otherActor the Actor that might be performing Selling action
-     * @param direction  String representing the direction of the other Actor
-     * @param map        current GameMap
-     * @return A collection of Actions.
-     */
-    public ActionList allowableActions(Actor otherActor, String direction, GameMap map) {
-        ActionList actions = new ActionList();
-        if (otherActor.hasCapability(Status.HOSTILE_TO_ENEMY)) {
-            for (Item item : otherActor.getItemInventory()) {
-                for (Sellable sellableItem : sellableItems) {
-                    if (sellableItem.toString().equals(item.toString())) {
-                        actions.add(new SellAction(sellableItem, sellableItem.getSellPrice()));
-                    }
-                }
-            }
-        }
-        return actions;
     }
 }

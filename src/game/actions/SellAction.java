@@ -4,7 +4,6 @@ import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
-import game.items.scraps.ItemStatus;
 import game.items.scraps.Sellable;
 
 /**
@@ -39,14 +38,12 @@ public class SellAction extends Action {
     @Override
     public String execute(Actor actor, GameMap map) {
         for (Item item : actor.getItemInventory()) {
-            if (item.hasCapability(ItemStatus.CAN_SELL)) {
                 if(SELLABLE.sellProcess(actor, map)) {
                     actor.addBalance(PRICE);
                     actor.removeItemFromInventory(item);
                     return actor + " sells " + SELLABLE + " and earn " + PRICE + " golds";
                 }
             }
-        }
         return actor + " failed to sell " + SELLABLE;
     }
 

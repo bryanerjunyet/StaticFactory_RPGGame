@@ -4,7 +4,10 @@ import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.positions.Location;
 import game.actions.CollectAction;
+import game.actions.SellAction;
+import game.status.Status;
 
 /**
  * A class that represents the pot of gold that has gold inside.
@@ -28,19 +31,21 @@ public class PotOfGold extends Item implements Sellable {
     public PotOfGold() {
         super("Pot of Gold", '$', true);
         this.PRICE = 500;
-        this.addCapability(ItemStatus.CAN_SELL);
     }
 
     /**
      * Returns a list of allowable actions for the owner of the PotOfGold.
      *
-     * @param owner The actor owning the PotOfGold.
-     * @return An ActionList containing the allowable actions, including CollectAction.
+     * @param otherActor The actor owning the PotOfGold.
+     * @param location the location of the other actor.
+     * @return An ActionList containing the allowable actions, including SellAction.
      */
     @Override
-    public ActionList allowableActions(Actor owner) {
+    public ActionList allowableActions(Actor otherActor, Location location){
         ActionList actions = new ActionList();
-        actions.add(new CollectAction(this,10));
+        if (otherActor.hasCapability(Status.FRIEND_TO_PLAYER)) {
+            actions.add(new SellAction(this, this.getSellPrice()));
+        }
         return actions;
     }
 

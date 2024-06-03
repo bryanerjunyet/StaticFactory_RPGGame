@@ -23,4 +23,6 @@ public enum Status {
      */
     DANGER_TO_PLAYER,
 
+    FRIEND_TO_PLAYER
+
 }

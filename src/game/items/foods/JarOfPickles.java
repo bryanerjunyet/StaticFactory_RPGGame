@@ -4,10 +4,12 @@ import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.positions.Location;
 import game.actions.HealAction;
 import game.actions.HurtAction;
-import game.items.scraps.ItemStatus;
+import game.actions.SellAction;
 import game.items.scraps.Sellable;
+import game.status.Status;
 
 
 /**
@@ -43,7 +45,29 @@ public class JarOfPickles extends Item implements Consumable, Sellable {
         super("Jar Of Pickles", 'n', true);
         this.HITPOINT = 1;
         this.PRICE = 25;
-        this.addCapability(ItemStatus.CAN_SELL);
+    }
+
+    /**
+     * Returns a list of allowable actions for the owner of the JarOfPickles.
+     *
+     * @param otherActor The actor owning the JarOfPickles.
+     * @param location the location of the other actor
+     * @return An ActionList containing the allowable actions, including HealAction or HurtAction or SellAction.
+     */
+    @Override
+    public ActionList allowableActions(Actor otherActor, Location location) {
+        ActionList actions = new ActionList();
+        if (Math.random() <= EXPIRECHANCE) {
+            actions.add(new HurtAction(this));
+        }
+        else  {
+            actions.add(new HealAction(this));
+        }
+        if (otherActor.hasCapability(Status.FRIEND_TO_PLAYER)) {
+            actions.add(new SellAction(this, this.getSellPrice()));
+        }
+        return actions;
+
     }
 
     /**
@@ -54,24 +78,6 @@ public class JarOfPickles extends Item implements Consumable, Sellable {
     @Override
     public int getHitPoints() {
         return HITPOINT;
-    }
-
-    /**
-     * Returns a list of allowable actions for the owner of the JarOfPickles.
-     *
-     * @param owner The actor owning the JarOfPickles.
-     * @return An ActionList containing the allowable actions, including HealAction or HurtAction.
-     */
-    @Override
-    public ActionList allowableActions(Actor owner) {
-        ActionList actions = new ActionList();
-        if (Math.random() <= EXPIRECHANCE) {
-            actions.add(new HurtAction(this));
-        }
-        else  {
-            actions.add(new HealAction(this));
-        }
-        return actions;
     }
 
     /**

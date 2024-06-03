@@ -1,8 +1,12 @@
 package game.items.scraps;
 
+import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.positions.Location;
+import game.actions.SellAction;
+import game.status.Status;
 
 /**
  * A class that represents a large bolt.
@@ -22,7 +26,22 @@ public class LargeBolt extends Item implements Sellable {
     public LargeBolt() {
         super("Large bolt", '+', true);
         this.PRICE = 25;
-        this.addCapability(ItemStatus.CAN_SELL);
+    }
+
+    /**
+     * Returns a list of allowable actions for the owner of the LargeBolt.
+     *
+     * @param otherActor The actor owning the LargeBolt.
+     * @param location the location of the other actor.
+     * @return An ActionList containing the allowable actions, including SellAction.
+     */
+    @Override
+    public ActionList allowableActions(Actor otherActor, Location location){
+        ActionList actions = new ActionList();
+        if (otherActor.hasCapability(Status.FRIEND_TO_PLAYER)) {
+            actions.add(new SellAction(this, this.getSellPrice()));
+        }
+        return actions;
     }
 
     /**
@@ -47,4 +66,5 @@ public class LargeBolt extends Item implements Sellable {
     public boolean sellProcess(Actor actor, GameMap map) {
         return true;
     }
+
 }
