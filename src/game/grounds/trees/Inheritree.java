@@ -1,24 +1,29 @@
 package game.grounds.trees;
 
 import edu.monash.fit2099.engine.actors.Actor;
-import edu.monash.fit2099.engine.actors.Behaviour;
-import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
 import game.grounds.trees.treefeatures.GrowthFeature;
 import game.grounds.trees.treefeatures.TreeFeature;
-import game.items.foods.fruits.Fruit;
 
 import java.util.ArrayList;
 import java.util.List;
 
 /**
  * A class that represents a Inheritree.
- * Edited by:
- * @author Er Jun Yet
+ *
+ * @author Created by: Er Jun Yet
+ * @author Modified by: Chew Ken Yang
  */
 public abstract class Inheritree extends Ground {
+    /**
+     * The age of the Inheritree.
+     */
     protected int age;
+
+    /**
+     * The list of tree features of the Inheritree.
+     */
     protected List<TreeFeature> treeFeatures = new ArrayList<>();
 
     /**
@@ -27,17 +32,24 @@ public abstract class Inheritree extends Ground {
      * @param newInheritreeDisplay The representation of Inheritree type to display.
      * @param newAge The age of the Inheritree.
      */
-
     public Inheritree(char newInheritreeDisplay, int newAge) {
         super(newInheritreeDisplay);
         this.age = newAge;
         this.treeFeatures.add(new GrowthFeature(this));
     }
 
+    /**
+     * A method that returns the age of the Inheritree.
+     *
+     * @return The age of the Inheritree.
+     */
     public int getAge(){
         return age;
     }
 
+    /**
+     * A method that grows the Inheritree.
+     */
     public void grow(){
         age++;
     }
@@ -52,6 +64,11 @@ public abstract class Inheritree extends Ground {
         return false;
     }
 
+    /**
+     * A method that exhibits the tree features of the Inheritree.
+     *
+     * @param location The location of the Inheritree.
+     */
     @Override
     public void tick(Location location) {
         for (TreeFeature treeFeature: treeFeatures){
@@ -59,6 +76,4 @@ public abstract class Inheritree extends Ground {
         }
     }
 
-    public abstract void nextGrowthStage(Location location);
 }
-
