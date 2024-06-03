@@ -2,7 +2,7 @@ package game.grounds.trees.treefeatures;
 
 import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.Location;
-import game.grounds.trees.treetypes.FruitTree;
+import game.items.foods.fruits.Fruit;
 
 /**
  * A class that represents a FruitFeature of a tree.
@@ -11,9 +11,9 @@ import game.grounds.trees.treetypes.FruitTree;
  */
 public class FruitFeature implements TreeFeature{
     /**
-     * The FruitTree object that represents the tree.
+     * The fruit object to produce.
      */
-    private final FruitTree fruitTree;
+    private final Fruit fruit;
 
     /**
      * The fruit production rate of the tree.
@@ -23,11 +23,11 @@ public class FruitFeature implements TreeFeature{
     /**
      * Constructor of FruitFeature.
      *
-     * @param fruitTree The FruitTree object that represents the tree.
+     * @param fruit The fruit object to produce.
      * @param fruitProductiion The fruit production rate of the tree.
      */
-    public FruitFeature(FruitTree fruitTree, double fruitProductiion) {
-        this.fruitTree = fruitTree;
+    public FruitFeature(Fruit fruit, double fruitProductiion) {
+        this.fruit = fruit;
         this.FRUIT_PRODUCTION = fruitProductiion;
     }
 
@@ -41,7 +41,7 @@ public class FruitFeature implements TreeFeature{
         if (Math.random() <= FRUIT_PRODUCTION){
             for (Exit exit : location.getExits()) {
                 Location destination = exit.getDestination();
-                destination.addItem(fruitTree.produceFruit());
+                destination.addItem(fruit);
                 break;
             }
         }
