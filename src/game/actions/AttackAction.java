@@ -70,11 +70,9 @@ public class AttackAction extends Action {
         if (weapon == null) {
             weapon = actor.getIntrinsicWeapon();
         }
-
         if (!(rand.nextInt(100) <= weapon.chanceToHit())) {
             return actor + " misses " + target + ".";
         }
-
         int damage = weapon.damage();
         String result = actor + " " + weapon.verb() + " " + target + " for " + damage + " damage.";
         target.hurt(damage);
@@ -86,7 +84,6 @@ public class AttackAction extends Action {
             }
             result += "\n" + target.unconscious(actor, map);
         }
-
         return result;
     }
 

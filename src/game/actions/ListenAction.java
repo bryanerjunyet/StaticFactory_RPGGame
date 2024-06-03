@@ -13,6 +13,10 @@ import game.items.devices.Monologue;
  * @author Created by: Ang Qiao Xin
  */
 public class ListenAction extends Action {
+
+    /**
+     * A narratable item.
+     */
     private final Narratable narratable;
 
     /**
@@ -41,7 +45,6 @@ public class ListenAction extends Action {
             String message = narratable + ": " + validMonologues.get((int) (Math.random() * validMonologues.size())).getMessage();
             return message;
         }
-
         return "";
     }
 

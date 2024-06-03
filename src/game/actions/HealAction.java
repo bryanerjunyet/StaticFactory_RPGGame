@@ -33,7 +33,6 @@ public class HealAction extends Action {
         this.hitPoints = consumable.getHitPoints();
     }
 
-
     /**
      * Perform the HealAction.
      *
@@ -52,7 +51,6 @@ public class HealAction extends Action {
         }
         return consumable.consume(actor) + " to heal " + hitPoints + " points.";
     }
-
 
     /**
      * Describe the HealAction that has performed.

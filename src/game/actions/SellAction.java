@@ -14,7 +14,14 @@ import game.items.scraps.Sellable;
  * @author Created by: Gan Ruiqi
  */
 public class SellAction extends Action {
+    /**
+     * A sellable item.
+     */
     private final Sellable SELLABLE;
+
+    /**
+     * The price of the item.
+     */
     private final int PRICE;
 
     /**

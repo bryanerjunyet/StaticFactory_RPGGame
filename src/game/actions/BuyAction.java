@@ -66,5 +66,6 @@ public class BuyAction extends Action {
     public String menuDescription(Actor actor) {
         return actor + " purchases " + PURCHASABLE;
     }
+
 }
 
