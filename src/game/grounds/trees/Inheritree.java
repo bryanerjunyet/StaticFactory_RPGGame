@@ -1,18 +1,30 @@
 package game.grounds.trees;
 
 import edu.monash.fit2099.engine.actors.Actor;
-import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
-import game.items.foods.fruits.Fruit;
+import game.grounds.trees.treefeatures.GrowthFeature;
+import game.grounds.trees.treefeatures.TreeFeature;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * A class that represents a Inheritree.
- * Edited by:
- * @author Er Jun Yet
+ *
+ * @author Created by: Er Jun Yet
+ * @author Modified by: Chew Ken Yang
  */
 public abstract class Inheritree extends Ground {
+    /**
+     * The age of the Inheritree.
+     */
     protected int age;
+
+    /**
+     * The list of tree features of the Inheritree.
+     */
+    protected List<TreeFeature> treeFeatures = new ArrayList<>();
 
     /**
      * Constructor of Inheritree.
@@ -23,23 +35,23 @@ public abstract class Inheritree extends Ground {
     public Inheritree(char newInheritreeDisplay, int newAge) {
         super(newInheritreeDisplay);
         this.age = newAge;
+        this.treeFeatures.add(new GrowthFeature(this));
     }
 
     /**
-     * A method to produce the fruit surrounding the Inheritree.
+     * A method that returns the age of the Inheritree.
      *
-     * @param treeLocation The location of the tree.
-     * @param fruit The fruit to be produced.
-     * @param production The production rate of the fruit.
+     * @return The age of the Inheritree.
      */
-    public void dropFruit(Location treeLocation, Fruit fruit, double production) {
-        if (Math.random() <= production){
-            for (Exit exit : treeLocation.getExits()) {
-                Location destination = exit.getDestination();
-                destination.addItem(fruit);
-                break;
-            }
-        }
+    public int getAge(){
+        return age;
+    }
+
+    /**
+     * A method that grows the Inheritree.
+     */
+    public void grow(){
+        age++;
     }
 
     /**
@@ -52,5 +64,16 @@ public abstract class Inheritree extends Ground {
         return false;
     }
 
-}
+    /**
+     * A method that exhibits the tree features of the Inheritree.
+     *
+     * @param location The location of the Inheritree.
+     */
+    @Override
+    public void tick(Location location) {
+        for (TreeFeature treeFeature: treeFeatures){
+            treeFeature.exhibitFeature(location);
+        }
+    }
 
+}

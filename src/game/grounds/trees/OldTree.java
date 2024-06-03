@@ -1,30 +1,38 @@
 package game.grounds.trees;
 
-import edu.monash.fit2099.engine.positions.Location;
+import game.grounds.trees.treefeatures.FruitFeature;
+import game.grounds.trees.treetypes.FruitTree;
+import game.items.foods.fruits.Fruit;
 import game.items.foods.fruits.LargeFruit;
 
 /**
- * A class that represents a mature Inheritree.
- * Edited by:
- * @author Er Jun Yet
+ * A class that represents a old Inheritree.
+ *
+ * @author Created by: Er Jun Yet
+ * @author Modified by: Chew Ken Yang
  */
-public class OldTree extends Inheritree {
+public class OldTree extends Inheritree implements FruitTree{
+    /**
+     * The fruit production of the old tree.
+     */
+    private final double FRUIT_PRODUCTION = 0.3;
 
     /**
-     * Constructor of mature Inheritree.
+     * Constructor of old Inheritree.
      */
     public OldTree() {
-        super('T', 5);
+        super('T', 14);
+        this.treeFeatures.add(new FruitFeature(this, FRUIT_PRODUCTION));
     }
 
     /**
-     * The mature Inheritree experience the passage of time by dropping large fruits occasionally.
-     * @param location The location of the mature Inheritree.
+     * A method that produces a large fruit.
+     *
+     * @return Fruit The large fruit produced.
      */
     @Override
-    public void tick(Location location) {
-        dropFruit(location, new LargeFruit(), 0.3);
-        age++;
+    public Fruit produceFruit() {
+        return new LargeFruit();
     }
-}
 
+}

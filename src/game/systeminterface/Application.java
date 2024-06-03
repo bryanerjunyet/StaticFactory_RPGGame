@@ -18,6 +18,8 @@ import game.grounds.crater.AstronautSpawner;
 import game.grounds.crater.BugSpawner;
 import game.grounds.crater.Crater;
 import game.grounds.crater.SpiderSpawner;
+import game.grounds.trees.Sapling;
+import game.grounds.trees.Sprout;
 import game.grounds.trees.YoungTree;
 import game.items.foods.fruits.LargeFruit;
 import game.items.foods.JarOfPickles;
@@ -48,17 +50,17 @@ public class Application {
 
         // Create the ground factory
         FancyGroundFactory groundFactory = new FancyGroundFactory(new Dirt(),
-                new Wall(), new Floor(), new Puddle(), new YoungTree());
+                new Wall(), new Floor(), new Puddle(), new Sprout());
 
         // Create the game maps
         GameMap polymorphiaMoon = createGameMap(groundFactory, Arrays.asList(
                 "...~~~~.........~~~...........",
                 "...~~~~.......................",
-                "...~~~..............t.........",
+                "...~~~..............,.........",
                 "..............................",
                 ".............#####............",
                 ".............#___#...........~",
-                "......t......#___#......t...~~",
+                "......,......#___#......,...~~",
                 ".............##_##.........~~~",
                 ".................~~........~~~",
                 "................~~~~.......~~~",
