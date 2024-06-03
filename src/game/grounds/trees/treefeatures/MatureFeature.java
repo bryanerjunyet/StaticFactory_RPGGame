@@ -2,7 +2,6 @@ package game.grounds.trees.treefeatures;
 
 import edu.monash.fit2099.engine.positions.Location;
 import game.grounds.trees.Inheritree;
-import game.grounds.trees.treetypes.ImmatureTree;
 
 /**
  * A class that represents a MatureFeature of a tree.
@@ -10,10 +9,11 @@ import game.grounds.trees.treetypes.ImmatureTree;
  * @author Created by: Er Jun Yet and Chew Ken Yang
  */
 public class MatureFeature implements TreeFeature{
+    private Inheritree immatureTree;
     /**
      * The ImmatureTree object that represents the tree.
      */
-    private ImmatureTree immatureTree;
+    private Inheritree matureTree;
 
     /**
      * The growth limit of the tree.
@@ -26,8 +26,9 @@ public class MatureFeature implements TreeFeature{
      * @param immatureTree The ImmatureTree object that represents the tree.
      * @param growthLimit The growth limit of the tree.
      */
-    public MatureFeature(ImmatureTree immatureTree, int growthLimit){
+    public MatureFeature(Inheritree immatureTree, Inheritree matureTree, int growthLimit){
         this.immatureTree = immatureTree;
+        this.matureTree = matureTree;
         this.GROWTH_LIMIT = growthLimit;
 
     }
@@ -40,7 +41,6 @@ public class MatureFeature implements TreeFeature{
     @Override
     public void exhibitFeature(Location location) {
         if (immatureTree.getAge() >= GROWTH_LIMIT){
-            Inheritree matureTree = immatureTree.nextMatureStage();
             location.setGround(matureTree);
         }
     }
