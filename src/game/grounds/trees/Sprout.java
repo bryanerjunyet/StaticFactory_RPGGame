@@ -1,7 +1,6 @@
 package game.grounds.trees;
 
 import game.grounds.trees.treefeatures.MatureFeature;
-import game.grounds.trees.treetypes.ImmatureTree;
 
 /**
  * A class that represents a sprout Inheritree.
@@ -9,7 +8,7 @@ import game.grounds.trees.treetypes.ImmatureTree;
  * @author Created by: Er Jun Yet
  * @author Modified by: Chew Ken Yang
  */
-public class Sprout extends Inheritree implements ImmatureTree{
+public class Sprout extends Inheritree {
     /**
      * The growth limit of the sprout.
      */
@@ -21,16 +20,8 @@ public class Sprout extends Inheritree implements ImmatureTree{
     public Sprout() {
         super(',', 0);
         this.GROWTH_LIMIT = 3;
-        this.treeFeatures.add(new MatureFeature(this, GROWTH_LIMIT));
+        this.treeFeatures.add(new MatureFeature(this, new Sapling(), GROWTH_LIMIT));
     }
 
-    /**
-     * A method that returns the next mature stage of the sprout.
-     *
-     * @return Inheritree The next mature stage of the sprout.
-     */
-    @Override
-    public Inheritree nextMatureStage(){
-        return new Sapling();
-    }
+
 }

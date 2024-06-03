@@ -2,9 +2,6 @@ package game.grounds.trees;
 
 import game.grounds.trees.treefeatures.FruitFeature;
 import game.grounds.trees.treefeatures.MatureFeature;
-import game.grounds.trees.treetypes.FruitTree;
-import game.grounds.trees.treetypes.ImmatureTree;
-import game.items.foods.fruits.Fruit;
 import game.items.foods.fruits.SmallFruit;
 
 /**
@@ -13,7 +10,7 @@ import game.items.foods.fruits.SmallFruit;
  * @author Created by: Er Jun Yet
  * @author Modified by: Chew Ken Yang
  */
-public class Sapling extends Inheritree implements ImmatureTree, FruitTree{
+public class Sapling extends Inheritree{
     /**
      * The growth limit of the sapling.
      */
@@ -30,28 +27,8 @@ public class Sapling extends Inheritree implements ImmatureTree, FruitTree{
     public Sapling() {
         super('t', 3);
         this.GROWTH_LIMIT = 9;
-        this.treeFeatures.add(new MatureFeature(this, GROWTH_LIMIT));
-        this.treeFeatures.add(new FruitFeature(this, FRUIT_PRODUCTION));
-    }
-
-    /**
-     * A method that returns the next mature stage of the sapling.
-     *
-     * @return Inheritree The next mature stage of the sapling.
-     */
-    @Override
-    public Inheritree nextMatureStage(){
-        return new YoungTree();
-    }
-
-    /**
-     * A method that produces a small fruit.
-     *
-     * @return Fruit The small fruit produced.
-     */
-    @Override
-    public Fruit produceFruit() {
-        return new SmallFruit();
+        this.treeFeatures.add(new MatureFeature(this, new YoungTree(), GROWTH_LIMIT));
+        this.treeFeatures.add(new FruitFeature(new SmallFruit(), FRUIT_PRODUCTION));
     }
 
 }
