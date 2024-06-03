@@ -22,6 +22,7 @@ public class LargeBolt extends Item implements Sellable {
     public LargeBolt() {
         super("Large bolt", '+', true);
         this.PRICE = 25;
+        this.addCapability(ItemStatus.CAN_SELL);
     }
 
     /**

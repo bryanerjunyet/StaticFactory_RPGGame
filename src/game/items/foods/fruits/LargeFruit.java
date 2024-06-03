@@ -2,7 +2,7 @@ package game.items.foods.fruits;
 
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
-import game.items.scraps.Purchasable;
+import game.items.scraps.ItemStatus;
 import game.items.scraps.Sellable;
 
 /**
@@ -23,6 +23,7 @@ public class LargeFruit extends Fruit implements Sellable {
     public LargeFruit() {
         super("Big fruit", 'O', 2);
         this.price = 30;
+        this.addCapability(ItemStatus.CAN_SELL);
     }
 
     /**

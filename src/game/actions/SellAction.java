@@ -4,7 +4,7 @@ import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
-import game.items.scraps.Purchasable;
+import game.items.scraps.ItemStatus;
 import game.items.scraps.Sellable;
 
 /**
@@ -29,19 +29,42 @@ public class SellAction extends Action {
         this.SELLABLE = sellable;
         this.PRICE = price;
     }
+//    /**
+//     * Executes the sell action.
+//     * adds the price from the actor's balance and remove the purchased item
+//     * from the actor's inventory if the sell process is successful.
+//     *
+//     * @param actor the actor performing the action
+//     * @param map the game map where the action is being executed
+//     * @return the outcome of the purchase
+//     */
+//    @Override
+//    public String execute(Actor actor, GameMap map) {
+//        for (Item item : actor.getItemInventory()) {
+//            if (item.toString().equals(SELLABLE.toString())) {
+//                if(SELLABLE.sellProcess(actor, map)) {
+//                    actor.addBalance(PRICE);
+//                    actor.removeItemFromInventory(item);
+//                    return actor + " sells " + SELLABLE + " and earn " + PRICE + " golds";
+//                }
+//            }
+//        }
+//        return actor + " failed to sell " + SELLABLE;
+//    }
+
     /**
-     * Executes the sell action.
-     * adds the price from the actor's balance and remove the purchased item
-     * from the actor's inventory if the sell process is successful.
-     *
-     * @param actor the actor performing the action
-     * @param map the game map where the action is being executed
-     * @return the outcome of the purchase
-     */
+          * Executes the sell action.
+          * adds the price from the actor's balance and remove the purchased item
+          * from the actor's inventory if the sell process is successful.
+          *
+          * @param actor the actor performing the action
+          * @param map the game map where the action is being executed
+          * @return the outcome of the purchase
+          */
     @Override
     public String execute(Actor actor, GameMap map) {
         for (Item item : actor.getItemInventory()) {
-            if (item.toString().equals(SELLABLE.toString())) {
+            if (item.hasCapability(ItemStatus.CAN_SELL)) {
                 if(SELLABLE.sellProcess(actor, map)) {
                     actor.addBalance(PRICE);
                     actor.removeItemFromInventory(item);

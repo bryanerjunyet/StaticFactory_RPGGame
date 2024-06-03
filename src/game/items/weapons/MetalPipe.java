@@ -2,9 +2,11 @@ package game.items.weapons;
 
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.weapons.WeaponItem;
+import game.items.scraps.ItemStatus;
 import game.items.scraps.Sellable;
 import game.status.Status;
 import game.actions.AttackAction;
@@ -28,6 +30,7 @@ public class MetalPipe extends WeaponItem implements Sellable {
     public MetalPipe() {
         super("Metal pipe", '!', 1, "hits", 20);
         this.PRICE = 35;
+        this.addCapability(ItemStatus.CAN_SELL);
     }
 
     /**

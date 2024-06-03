@@ -27,6 +27,7 @@ public class MetalSheet extends Item implements Sellable {
     public MetalSheet() {
         super("Metal sheet", '%', true);
         this.PRICE = 20;
+        this.addCapability(ItemStatus.CAN_SELL);
     }
 
     /**

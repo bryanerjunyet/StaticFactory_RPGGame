@@ -6,6 +6,7 @@ import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.actions.HealAction;
 import game.actions.HurtAction;
+import game.items.scraps.ItemStatus;
 import game.items.scraps.Sellable;
 
 
@@ -42,6 +43,7 @@ public class JarOfPickles extends Item implements Consumable, Sellable {
         super("Jar Of Pickles", 'n', true);
         this.HITPOINT = 1;
         this.PRICE = 25;
+        this.addCapability(ItemStatus.CAN_SELL);
     }
 
     /**

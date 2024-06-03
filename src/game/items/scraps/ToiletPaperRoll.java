@@ -34,6 +34,7 @@ public class ToiletPaperRoll extends Item implements Purchasable,Sellable {
     public ToiletPaperRoll() {
         super("Toilet Paper Roll", 's', true);
         this.PRICE = 5;
+        this.addCapability(ItemStatus.CAN_SELL);
     }
 
     /**

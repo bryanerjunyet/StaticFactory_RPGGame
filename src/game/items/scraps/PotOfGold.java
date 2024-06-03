@@ -28,6 +28,7 @@ public class PotOfGold extends Item implements Sellable {
     public PotOfGold() {
         super("Pot of Gold", '$', true);
         this.PRICE = 500;
+        this.addCapability(ItemStatus.CAN_SELL);
     }
 
     /**
