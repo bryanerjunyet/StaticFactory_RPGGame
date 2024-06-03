@@ -16,6 +16,7 @@ import java.util.List;
  */
 public class AIDevice extends Item implements Purchasable, Narratable{
     private static final int SUBSCRIPTION_FEE_INTERVAL = 5;
+    private static final int SUBSCRIPTION_FEE = 1;
     private static final int MIN_ITEMS_FOR_MONOLOGUE = 10;
     private static final int MIN_BALANCE_FOR_MONOLOGUE = 50;
     private static final int LOW_HEALTH_THRESHOLD = 2;
@@ -43,11 +44,10 @@ public class AIDevice extends Item implements Purchasable, Narratable{
     public void tick(Location currentLocation, Actor actor) {
         if (actor.hasCapability(Status.HOSTILE_TO_ENEMY)) {
             ticksSinceLastFee++;
-            System.out.println("Ticks since last fee: " + ticksSinceLastFee);
             if (ticksSinceLastFee % SUBSCRIPTION_FEE_INTERVAL == 0) {
-                if (actor.getBalance() >= 1){
+                if (actor.getBalance() >= SUBSCRIPTION_FEE){
                     activeSubscription = true;
-                    actor.deductBalance(1);
+                    actor.deductBalance(SUBSCRIPTION_FEE);
                     System.out.println("Subscription payment received!");
                 }
                 else{
