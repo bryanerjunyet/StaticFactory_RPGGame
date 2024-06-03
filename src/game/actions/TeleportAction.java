@@ -7,7 +7,7 @@ import edu.monash.fit2099.engine.actions.MoveActorAction;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
-import game.grounds.computer.Teleportation;
+import game.items.devices.Teleportation;
 
 /**
  * An action class that allows the actor to teleport to a location using a teleportation device.

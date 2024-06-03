@@ -1,4 +1,4 @@
-package game.grounds.computer;
+package game.items.devices;
 
 import java.util.List;
 import java.util.Map.Entry;

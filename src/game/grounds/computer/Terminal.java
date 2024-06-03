@@ -8,6 +8,7 @@ import edu.monash.fit2099.engine.positions.Location;
 import game.actions.BuyAction;
 import game.actions.TeleportAction;
 import game.items.devices.AIDevice;
+import game.items.devices.Teleportation;
 import game.items.devices.Theseus;
 import game.items.scraps.Purchasable;
 import game.items.weapons.DragonSlayerSword;
