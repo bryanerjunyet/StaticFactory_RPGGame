@@ -7,7 +7,6 @@ import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
 import game.actions.BuyAction;
 import game.actions.TeleportAction;
-import game.items.devices.AIDevice;
 import game.items.devices.Theseus;
 import game.items.scraps.Purchasable;
 import game.items.weapons.DragonSlayerSword;
@@ -17,7 +16,6 @@ import game.items.scraps.ToiletPaperRoll;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 import java.util.Map.Entry;
 
 /**
@@ -35,17 +33,17 @@ public class Terminal extends Ground implements Teleportation {
     /**
      * A map of terminal stations that the actor can teleport to.
      */
-    private Map<String, Location> terminalStations;
+    private TerminalControlCentre controlCentre;
 
     /**
      * Constructor for the Terminal.
      * Initializes the terminal with purchasable items and terminal stations all over the world.
      * @param terminalStations a map of terminal stations that the actor can teleport to
      */
-    public Terminal(Map<String, Location> terminalStations) {
+    public Terminal(TerminalControlCentre controlCentre) {
         super('=');
+        this.controlCentre = controlCentre;
         this.purchasableItems = setUpPurchasableItems();
-        this.terminalStations = terminalStations;
     }
 
     /**
@@ -59,7 +57,6 @@ public class Terminal extends Ground implements Teleportation {
         purchasableItems.add(new DragonSlayerSword());
         purchasableItems.add(new ToiletPaperRoll());
         purchasableItems.add(new Theseus());
-        purchasableItems.add(new AIDevice());
         return purchasableItems;
     }
 
@@ -71,16 +68,7 @@ public class Terminal extends Ground implements Teleportation {
      */
     @Override
     public List<Entry<String, Location>> teleportLocation(Location currentLocation) {
-        List<Entry<String, Location>> teleportLocations = new ArrayList<>();
-        for (Entry<String, Location> terminalStation : terminalStations.entrySet()){
-            Location terminalLocation = terminalStation.getValue();
-            if (terminalLocation.map() != currentLocation.map()){
-                if (!terminalLocation.containsAnActor()){
-                    teleportLocations.add(terminalStation);
-                }
-            }
-        }
-        return teleportLocations;
+        return controlCentre.teleportManagement(currentLocation);
     }
 
     /**
