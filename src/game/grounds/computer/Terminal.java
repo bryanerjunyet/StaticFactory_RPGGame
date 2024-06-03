@@ -7,6 +7,7 @@ import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
 import game.actions.BuyAction;
 import game.actions.TeleportAction;
+import game.items.devices.AIDevice;
 import game.items.devices.Theseus;
 import game.items.scraps.Purchasable;
 import game.items.weapons.DragonSlayerSword;
@@ -38,7 +39,7 @@ public class Terminal extends Ground implements Teleportation {
     /**
      * Constructor for the Terminal.
      * Initializes the terminal with purchasable items and terminal stations all over the world.
-     * @param terminalStations a map of terminal stations that the actor can teleport to
+     * @param controlCentre a terminal control centre that manages all teleports
      */
     public Terminal(TerminalControlCentre controlCentre) {
         super('=');
@@ -57,6 +58,7 @@ public class Terminal extends Ground implements Teleportation {
         purchasableItems.add(new DragonSlayerSword());
         purchasableItems.add(new ToiletPaperRoll());
         purchasableItems.add(new Theseus());
+        purchasableItems.add(new AIDevice());
         return purchasableItems;
     }
 
