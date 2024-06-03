@@ -16,6 +16,7 @@ edu.monash.fit2099.engine.positions
 edu.monash.fit2099.engine.weapons
 game.ability
 game.actions
+game.actors
 game.actors.hostiles
 game.actors.player
 game.behaviours
@@ -23,6 +24,8 @@ game.grounds
 game.grounds.computer
 game.grounds.crater
 game.grounds.trees
+game.grounds.trees.treefeatures
+game.items.devices
 game.items.foods
 game.items.foods.fruits
 game.items.scraps
