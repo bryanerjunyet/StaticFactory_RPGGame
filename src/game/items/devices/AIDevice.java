@@ -131,6 +131,4 @@ public class AIDevice extends Item implements Purchasable, Narratable{
         return actions;
     }
 
-
-
 }
