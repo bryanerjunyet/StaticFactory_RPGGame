@@ -100,8 +100,7 @@ public class Application {
         TerminalControlCentre controlCentre = new TerminalControlCentre();
 
         // Set up terminal station for each map
-        setUpTerminalStations(controlCentre, "Polymorphia Moon1", polymorphiaMoon, 15, 5);
-        setUpTerminalStations(controlCentre, "Polymorphia Moon2", polymorphiaMoon, 15, 8);
+        setUpTerminalStations(controlCentre, "Polymorphia Moon", polymorphiaMoon, 15, 5);
         setUpTerminalStations(controlCentre, "Static Factory", staticFactory, 3, 2);
         setUpTerminalStations(controlCentre, "Refactorio Moon", refactorioMoon, 15, 5);
 
